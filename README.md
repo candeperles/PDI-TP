@@ -52,12 +52,16 @@ Los modelos de una misma familia se pueden entrenar en paralelo; los análisis r
 | [16_validacion_cruzada_jamaica](notebooks/16_validacion_cruzada_jamaica.ipynb) | Comparar finalistas y decidir modelo y umbral con predicciones fuera de fold. | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/candeperles/PDI-TP/blob/main/notebooks/16_validacion_cruzada_jamaica.ipynb) |
 | [17_modelo_final](notebooks/17_modelo_final.ipynb) | Fijar el modelo y el umbral de cada familia con val y la CV, sin mirar el test. | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/candeperles/PDI-TP/blob/main/notebooks/17_modelo_final.ipynb) |
 | [18_evaluacion_test](notebooks/18_evaluacion_test.ipynb) | Evaluar una vez, al final, con la elección ya fijada. | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/candeperles/PDI-TP/blob/main/notebooks/18_evaluacion_test.ipynb) |
+| [19_deteccion_faster_rcnn](notebooks/19_deteccion_faster_rcnn.ipynb) | Comparar los YOLO con un detector de dos etapas (Faster R-CNN, torchvision). | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/candeperles/PDI-TP/blob/main/notebooks/19_deteccion_faster_rcnn.ipynb) |
 
 Los experimentos 11 y 12 usan las referencias entrenadas en el 05 y el 08, respectivamente.
 El 15 solo necesita los entrenamientos del 05–10: los notebooks 11–14 no son requisito para compararlos.
 Los diagnósticos y la comparación requieren las corridas guardadas de los modelos anteriores.
 El 16 parte de referencias completas de los finalistas y reúne los cinco folds antes de comparar un modelo. El 17 fija modelos y umbrales
 sin cargar el test, y el 18 se ejecuta **una sola vez, después**: el test no decide ninguno de ellos.
+El 19 se agregó después de la devolución de la entrega: entrena Faster R-CNN con el mismo split, la
+misma resolución y la misma forma de medir que los YOLO, y lo compara con ellos en val. No participa de la
+elección del modelo final ni del test.
 
 ## Puesta en marcha
 
@@ -73,7 +77,8 @@ El dataset se descarga automáticamente al preparar el entorno.
 4. Si Colab pide reiniciar por cambios de paquetes, reiniciar y ejecutar otra vez desde el setup.
 
 Usar una sesión nueva al cambiar de entorno: **TensorFlow** para CNN,
-**Ultralytics 8.3.221** para YOLOv8n/YOLO11n y **8.4.184** para YOLO26n.
+**Ultralytics 8.3.221** para YOLOv8n/YOLO11n, **8.4.184** para YOLO26n y el PyTorch de Colab
+(`requirements-rcnn.txt`) para Faster R-CNN.
 No mezclar `requirements.txt` (exploración) con los requisitos de entrenamiento.
 El diagnóstico de marca de agua del 13 todavía no admite YOLO26n.
 

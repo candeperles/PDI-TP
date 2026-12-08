@@ -32,6 +32,7 @@ de exploración con los de TensorFlow: sus versiones de NumPy pueden ser incompa
 | 16: CV de Jamaica | Entorno de la arquitectura seleccionada | T4 para entrenar; análisis sin GPU. |
 | 17: modelo final | `requirements.txt` | CPU; lee métricas y predicciones de Drive. |
 | 18: test de Kingston | Entorno de la familia seleccionada | Inferencia; una sesión por familia. |
+| 19: Faster R-CNN | `requirements-rcnn.txt` | PyTorch y torchvision de Colab, T4 al entrenar. |
 
 **YOLO26n requiere su versión propia de Ultralytics.** La 8.3.221 puede cargar sus pesos pero producir
 otras cajas. El 13 todavía no sirve para YOLO26n: usarlo con las CNN y YOLOv8n/YOLO11n hasta adaptar
@@ -71,6 +72,9 @@ no participan en la comparación: hay que generar una corrida con el formato act
   y se pierde al cortar la sesión. Seleccionar solo ese fold en `FOLDS`, usar `REPETIR=True` para
   archivarlo y repetirlo desde cero, y volver después a `False`. Mantener arquitectura, receta,
   entorno y commit entre los cinco folds del mismo modelo.
+- **19, Faster R-CNN:** saltea modos completos. Un modo incompleto retoma desde
+  `entrenamiento/ultimo.pt` (pesos, optimizador, LR, historial y paciencia), guardado en Drive en cada época.
+  Si cambió la configuración, frena: usar `REPETIR=True` para archivar la corrida y empezar de nuevo.
 
 ### Fallo de guardado en el 11
 
