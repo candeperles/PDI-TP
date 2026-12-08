@@ -1,0 +1,8 @@
+# Solo para notebooks/19_deteccion_faster_rcnn: Faster R-CNN de torchvision, sin Ultralytics ni TensorFlow.
+# PyTorch y torchvision (0.16 o posterior) son los que trae Colab; no se reinstalan.
+# Las versiones efectivas quedan en config.json de cada corrida.
+numpy>=1.26,<2.3
+pandas>=2.2,<3
+Pillow>=11,<13
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
