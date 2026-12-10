@@ -677,7 +677,7 @@ dibujar();setInterval(tic,750);
 <h2 class="a" style="--i:1;">MobileNetV2: liviana a propósito</h2>
 <div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
 <div class="col" style="width:880px;">
-<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-claro">no se vio en clase</p><h3 style="font-size:44px;">MobileNetV2</h3></div>
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><h3 style="font-size:44px;">MobileNetV2</h3></div>
 <p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
 <div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-claro">1×1 expande ×6</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3 por canal</p><p class="mono tenue">→</p><p class="pill pill-claro">1×1 comprime</p></div>
 <p class="mono c-cielo-t a" style="--i:3; margin-top:16px; font-weight:600;">+ entrada: residual invertido (expande, filtra y comprime)</p>
@@ -697,14 +697,14 @@ dibujar();setInterval(tic,750);
 </div>
 </div>
 <div class="pie"><p>notebooks/05_clasificacion_mobilenetv2.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
-<aside>MobileNetV2 no se vio en clase. Está pensada para celulares: su idea es partir la convolución en dos pasos baratos. Primero un filtro de 3 por 3 por cada canal, por separado, y después una convolución de 1 por 1 que mezcla los canales. Eso cuesta unas ocho veces menos que una convolución de 3 por 3 común. Su bloque es un residual invertido: expande los canales seis veces, filtra y vuelve a comprimir, y la suma conecta los extremos angostos, al revés que ResNet. Tiene 2,26 millones de parámetros, diez veces menos que ResNet50, y deja un mapa de 8 por 8 con 1.280 canales. En validación, con fine-tuning llega a F1 macro 0,811; desde cero no aprende. Como es la más rápida, la usamos para los estudios de variables que vemos más adelante.</aside>
+<aside>MobileNetV2 está pensada para celulares: su idea es partir la convolución en dos pasos baratos. Primero un filtro de 3 por 3 por cada canal, por separado, y después una convolución de 1 por 1 que mezcla los canales. Eso cuesta unas ocho veces menos que una convolución de 3 por 3 común. Su bloque es un residual invertido: expande los canales seis veces, filtra y vuelve a comprimir, y la suma conecta los extremos angostos, al revés que ResNet. Tiene 2,26 millones de parámetros, diez veces menos que ResNet50, y deja un mapa de 8 por 8 con 1.280 canales. En validación, con fine-tuning llega a F1 macro 0,811; desde cero no aprende. Como es la más rápida, la usamos para los estudios de variables que vemos más adelante.</aside>
 </section>
 <section id="efficientnetb0" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">04 · Backbone 2 de 3</p>
 <h2 class="a" style="--i:1;">EfficientNetB0: escalar con criterio</h2>
 <div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
 <div class="col" style="width:880px;">
-<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-cielo">vista en clase</p><h3 style="font-size:44px;">EfficientNetB0</h3></div>
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><h3 style="font-size:44px;">EfficientNetB0</h3></div>
 <p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
 <div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-gris">1×1 expande</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3 por canal</p><p class="mono tenue">→</p><p class="pill pill-sol">atención por canal</p><p class="mono tenue">→</p><p class="pill pill-gris">1×1 comprime</p></div>
 <p class="mono c-cielo a" style="--i:3; margin-top:16px; font-weight:600;">+ entrada: el bloque de MobileNetV2 (MBConv) con atención</p>
@@ -730,7 +730,7 @@ dibujar();setInterval(tic,750);
 <h2 class="a" style="--i:1;">ResNet50: aprender solo la corrección</h2>
 <div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
 <div class="col" style="width:880px;">
-<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-cielo">vista en clase</p><h3 style="font-size:44px;">ResNet50</h3></div>
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><h3 style="font-size:44px;">ResNet50</h3></div>
 <p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
 <div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-claro">1×1 reduce</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3</p><p class="mono tenue">→</p><p class="pill pill-claro">1×1 expande</p></div>
 <p class="mono c-cielo-t a" style="--i:3; margin-top:16px; font-weight:600;">salida = F(x) + x</p>
@@ -749,7 +749,7 @@ dibujar();setInterval(tic,750);
 </div>
 </div>
 <div class="pie"><p>notebooks/06_clasificacion_resnet50.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
-<aside>ResNet50, vista en clase, resuelve el problema de entrenar redes muy profundas con la conexión residual: cada bloque aprende solo la corrección F de x y le suma la entrada. Así el gradiente tiene un camino directo hacia atrás. Su bloque es un cuello de botella: reduce los canales con 1 por 1, filtra con 3 por 3 y los devuelve; son 16 bloques. Es la más grande de las tres, 23,6 millones de parámetros, y deja un mapa de 8 por 8 con 2.048 canales. En validación, con fine-tuning llega a F1 macro 0,848, la mejor de las CNN, y por eso es la finalista del enfoque.</aside>
+<aside>ResNet50 resuelve el problema de entrenar redes muy profundas con la conexión residual: cada bloque aprende solo la corrección F de x y le suma la entrada. Así el gradiente tiene un camino directo hacia atrás. Su bloque es un cuello de botella: reduce los canales con 1 por 1, filtra con 3 por 3 y los devuelve; son 16 bloques. Es la más grande de las tres, 23,6 millones de parámetros, y deja un mapa de 8 por 8 con 2.048 canales. En validación, con fine-tuning llega a F1 macro 0,848, la mejor de las CNN, y por eso es la finalista del enfoque.</aside>
 </section>
 <section id="vecnn" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">04 · Cómo ve una CNN</p>
