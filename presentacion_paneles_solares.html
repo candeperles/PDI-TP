@@ -611,99 +611,145 @@ dibujar();setInterval(tic,750);
 <div class="pie"><p>Animación: un kernel de bordes verticales sobre una imagen de 6×6, paso 1, sin padding</p><p class="pag"></p></div>
 <aside>Una CNN está hecha con las mismas operaciones que vimos en clase. La animación muestra una convolución: un kernel de 3×3 recorre la imagen y en cada posición hace una suma pesada; este kernel detecta bordes verticales, por eso se enciende donde la imagen pasa de oscuro a claro. Después, la ReLU pone en cero los negativos. Con paso 2 o pooling el mapa se achica a la mitad cinco veces: de 256 a 8. Al final se promedia cada canal y una sola neurona sigmoide da la probabilidad. La diferencia con el filtrado espacial de la materia es que los pesos del kernel no se diseñan: se aprenden.</aside>
 </section>
-<section id="arquitecturas" class="claro" data-transition="fade">
-<p class="ceja a" style="--i:0;">04 · Tres extractores</p>
-<h2 class="a" style="--i:1;">Tres redes, una misma receta</h2>
-<div class="fila" style="gap:32px; margin-top:48px;">
-<div class="tarjeta col a" style="--i:2; flex:1;">
-<p class="pill pill-cielo" style="align-self:flex-start;">vista en clase</p>
-<h3 style="margin-top:24px; font-size:44px;">ResNet50</h3>
-<p class="chico" style="margin-top:12px;">Conexiones residuales: cada bloque aprende solo la corrección y suma la entrada.</p>
-<p class="mono c-cielo-t" style="margin-top:16px; font-weight:600;">salida = F(x) + x</p>
-<div class="espacio"></div>
-<p class="medio c-tinta" style="margin-top:32px;">23,6 M</p>
-<p class="mono tenue">parámetros · 16 bloques</p>
-<div class="barra-fondo" style="width:100%; height:16px; margin-top:16px;"><div class="barra b-cielo cx" style="--i:3; width:100%; height:16px;"></div></div>
-</div>
-<div class="tarjeta col a" style="--i:3; flex:1;">
-<p class="pill pill-claro" style="align-self:flex-start;">no se vio en clase</p>
-<h3 style="margin-top:24px; font-size:44px;">MobileNetV2</h3>
-<p class="chico" style="margin-top:12px;">Convoluciones separables: un 3×3 por canal y un 1×1 que mezcla. Expande, filtra y comprime.</p>
-<p class="mono c-cielo-t" style="margin-top:16px; font-weight:600;">residual invertido</p>
-<div class="espacio"></div>
-<p class="medio c-tinta" style="margin-top:32px;">2,26 M</p>
-<p class="mono tenue">parámetros · 10 veces menos</p>
-<div class="barra-fondo" style="width:100%; height:16px; margin-top:16px;"><div class="barra b-cielo cx" style="--i:4; width:9.6%; height:16px;"></div></div>
-</div>
-<div class="tarjeta col a" style="--i:4; flex:1;">
-<p class="pill pill-cielo" style="align-self:flex-start;">vista en clase</p>
-<h3 style="margin-top:24px; font-size:44px;">EfficientNetB0</h3>
-<p class="chico" style="margin-top:12px;">Escala profundidad, ancho y resolución juntos. Su bloque suma una atención por canal.</p>
-<p class="mono c-cielo-t" style="margin-top:16px; font-weight:600;">MBConv + atención</p>
-<div class="espacio"></div>
-<p class="medio c-tinta" style="margin-top:32px;">4,05 M</p>
-<p class="mono tenue">parámetros</p>
-<div class="barra-fondo" style="width:100%; height:16px; margin-top:16px;"><div class="barra b-cielo cx" style="--i:5; width:17.2%; height:16px;"></div></div>
-</div>
-</div>
-<p class="chico a" style="--i:6; margin-top:32px;">Cabeza común: promedio global, dropout 0,3 y <b class="c-tinta">una neurona sigmoide</b>, con 1.281 o 2.049 parámetros. La VGG16 de clase tiene 102,8 M solo en su primera capa densa.</p>
-<div class="pie"><p>Parámetros leídos de los modelos guardados, entrada 256×256 · receta comun_v2</p><p class="pag"></p></div>
-<aside>Comparamos tres extractores con la misma receta; lo único que cambia es la arquitectura. ResNet50, vista en clase, usa conexiones residuales: el bloque aprende solo la corrección y el gradiente tiene un camino directo. MobileNetV2 parte la convolución en dos pasos baratos y por eso tiene diez veces menos parámetros. EfficientNetB0 escala la red de forma coordinada y agrega una atención por canal. Las tres terminan igual: promedio global y una sola neurona sigmoide. Con 738 imágenes, una cabeza de millones de parámetros se las aprendería de memoria; la nuestra tiene unos dos mil.</aside>
-</section>
 <section id="modos" class="oscuro" data-transition="fade">
-<p class="ceja a" style="--i:0;">04 · Tres formas de entrenar</p>
-<h2 class="a" style="--i:1;">Qué se entrena en cada modo</h2>
-<div class="fila a" style="--i:2; gap:40px; align-items:center; margin-top:24px;">
+<p class="ceja a" style="--i:0;">04 · Una misma receta</p>
+<h2 class="a" style="--i:1;">Backbone + cabeza, tres formas de entrenar</h2>
+<div class="fila a" style="--i:2; gap:20px; margin-top:28px; align-items:stretch;">
+<div class="tarjeta-d" style="flex:1.3; padding:20px 28px;"><p class="mono c-cielo" style="font-weight:600;">backbone · el extractor</p><p class="chico" style="margin-top:6px;">La red preentrenada sin su clasificador de 1.000 clases: de 256×256 a un mapa de 8×8×1.280 o 2.048. <b class="c-claro">Lo único que cambia entre redes.</b></p></div>
+<p class="mono tenue" style="align-self:center;">→</p>
+<div class="tarjeta-d" style="flex:1; padding:20px 28px;"><p class="mono c-sol" style="font-weight:600;">cabeza · la parte nueva</p><p class="chico" style="margin-top:6px;">Promedio global → dropout 0,3 → <b class="c-claro">1 neurona sigmoide</b>. Unos 2.000 parámetros.</p></div>
+</div>
+<div class="fila a" style="--i:3; gap:40px; align-items:center; margin-top:24px;">
 <div class="fila" style="gap:12px; align-items:center;"><div style="width:28px; height:28px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:4px;"></div><p class="mono tenue">congelado (pesos de ImageNet)</p></div>
 <div class="fila" style="gap:12px; align-items:center;"><div style="width:28px; height:28px; background:#5DB2E8; border-radius:4px;"></div><p class="mono tenue">se entrena</p></div>
+<div class="fila" style="gap:12px; align-items:center;"><div style="width:28px; height:28px; background:#5DB2E8; border-radius:14px;"></div><p class="mono tenue">cabeza</p></div>
 </div>
-<div class="fila" style="gap:64px; margin-top:32px;">
+<div class="fila" style="gap:64px; margin-top:20px;">
 <div class="col a" style="--i:3; flex:1;">
 <h3>Transfer learning</h3>
 <p class="mono c-sol">imagenet_congelado</p>
-<div class="fila" style="gap:8px; margin-top:24px; align-items:flex-end;">
-<div style="width:56px; height:128px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
-<div style="width:56px; height:112px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
-<div style="width:56px; height:96px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
-<div style="width:56px; height:80px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
-<div style="width:56px; height:64px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
-<div class="cy" style="--i:4; width:40px; height:40px; background:#5DB2E8; border-radius:20px; margin-left:16px;"></div>
+<div class="fila" style="gap:8px; margin-top:16px; align-items:flex-end;">
+<div style="width:56px; height:52px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
+<div style="width:56px; height:42px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
+<div style="width:56px; height:52px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
+<div style="width:56px; height:42px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
+<div style="width:56px; height:32px; background:#2A3850; border:2px solid #4A5A75; box-sizing:border-box; border-radius:6px;"></div>
+<div class="cy" style="--i:4; width:36px; height:36px; background:#5DB2E8; border-radius:20px; margin-left:16px;"></div>
 </div>
-<p class="chico" style="margin-top:24px;">Solo la cabeza. LR 1e-3, hasta 30 épocas.</p>
+<p class="chico" style="margin-top:16px;">Solo la cabeza. LR 1e-3, hasta 30 épocas.</p>
 </div>
 <div class="col a" style="--i:4; flex:1;">
 <h3>Fine-tuning</h3>
 <p class="mono c-sol">imagenet_finetuning</p>
-<div class="fila" style="gap:8px; margin-top:24px; align-items:flex-end;">
-<div class="cy" style="--i:5; width:56px; height:128px; background:#5DB2E8; border-radius:6px;"></div>
-<div class="cy" style="--i:6; width:56px; height:112px; background:#5DB2E8; border-radius:6px;"></div>
-<div class="cy" style="--i:7; width:56px; height:96px; background:#5DB2E8; border-radius:6px;"></div>
-<div class="cy" style="--i:8; width:56px; height:80px; background:#5DB2E8; border-radius:6px;"></div>
-<div class="cy" style="--i:9; width:56px; height:64px; background:#5DB2E8; border-radius:6px;"></div>
-<div class="cy" style="--i:10; width:40px; height:40px; background:#5DB2E8; border-radius:20px; margin-left:16px;"></div>
+<div class="fila" style="gap:8px; margin-top:16px; align-items:flex-end;">
+<div class="cy" style="--i:5; width:56px; height:52px; background:#5DB2E8; border-radius:6px;"></div>
+<div class="cy" style="--i:6; width:56px; height:42px; background:#5DB2E8; border-radius:6px;"></div>
+<div class="cy" style="--i:7; width:56px; height:52px; background:#5DB2E8; border-radius:6px;"></div>
+<div class="cy" style="--i:8; width:56px; height:42px; background:#5DB2E8; border-radius:6px;"></div>
+<div class="cy" style="--i:9; width:56px; height:32px; background:#5DB2E8; border-radius:6px;"></div>
+<div class="cy" style="--i:10; width:36px; height:36px; background:#5DB2E8; border-radius:20px; margin-left:16px;"></div>
 </div>
-<p class="chico" style="margin-top:24px;">Todo menos BatchNorm, desde la mejor cabeza. LR 1e-5, 20 épocas más.</p>
+<p class="chico" style="margin-top:16px;">Todo menos BatchNorm, desde la mejor cabeza. LR 1e-5, 20 épocas más.</p>
 </div>
 <div class="col a" style="--i:5; flex:1;">
 <h3>Desde cero</h3>
 <p class="mono c-sol">aleatorio</p>
-<div class="fila" style="gap:8px; margin-top:24px; align-items:flex-end;">
-<div class="cy" style="--i:11; width:56px; height:128px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
-<div class="cy" style="--i:12; width:56px; height:112px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
-<div class="cy" style="--i:13; width:56px; height:96px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
-<div class="cy" style="--i:14; width:56px; height:80px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
-<div class="cy" style="--i:15; width:56px; height:64px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
-<div class="cy" style="--i:16; width:40px; height:40px; background:#5DB2E8; border-radius:20px; margin-left:16px; opacity:.55;"></div>
+<div class="fila" style="gap:8px; margin-top:16px; align-items:flex-end;">
+<div class="cy" style="--i:11; width:56px; height:52px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
+<div class="cy" style="--i:12; width:56px; height:42px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
+<div class="cy" style="--i:13; width:56px; height:52px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
+<div class="cy" style="--i:14; width:56px; height:42px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
+<div class="cy" style="--i:15; width:56px; height:32px; background:#5DB2E8; border-radius:6px; opacity:.55;"></div>
+<div class="cy" style="--i:16; width:36px; height:36px; background:#5DB2E8; border-radius:20px; margin-left:16px; opacity:.55;"></div>
 </div>
-<p class="chico" style="margin-top:24px;">Toda la red, con pesos al azar. LR 1e-3, hasta 60 épocas.</p>
+<p class="chico" style="margin-top:16px;">Toda la red, con pesos al azar. LR 1e-3, hasta 60 épocas.</p>
 </div>
 </div>
-<div class="fila" style="gap:32px; margin-top:48px;">
-<div class="tarjeta-d fragment" style="flex:1; padding:28px;"><h3>¿Por qué en dos etapas?</h3><p class="chico" style="margin-top:8px;">Una cabeza nueva tiene pesos al azar y gradientes enormes: destrozaría los filtros de ImageNet. Primero la cabeza; después todo, con un LR cien veces menor.</p></div>
-<div class="tarjeta-d fragment" style="flex:1; padding:28px;"><h3>¿Por qué BatchNorm fija?</h3><p class="chico" style="margin-top:8px;">Con lotes de 32, sus estadísticas son ruidosas y pisarían las de ImageNet, que son las que el resto de la red espera.</p></div>
+<div class="fila" style="gap:32px; margin-top:24px;">
+<div class="tarjeta-d fragment" style="flex:1; padding:18px 28px;"><p class="chico"><b class="c-claro">¿Por qué en dos etapas?</b> Una cabeza nueva tiene pesos al azar y gradientes enormes: destrozaría los filtros de ImageNet. Primero la cabeza; después todo, con un LR cien veces menor.</p></div>
+<div class="tarjeta-d fragment" style="flex:1; padding:18px 28px;"><p class="chico"><b class="c-claro">¿Por qué BatchNorm fija?</b> Con lotes de 32, sus estadísticas son ruidosas y pisarían las de ImageNet, que son las que el resto de la red espera.</p></div>
 </div>
 <div class="pie"><p>Común: 256×256, batch 32, dropout 0,3, umbral 0,5, semilla 42, early stopping con paciencia 10</p><p class="pag"></p></div>
-<aside>Cada red se entrenó de tres formas. Transfer learning: se congela el extractor con los pesos de ImageNet y solo se entrena la cabeza. Fine-tuning: se parte de esa mejor cabeza y se descongela todo el extractor menos BatchNorm, con un learning rate cien veces menor. Y desde cero: la misma arquitectura con pesos al azar. (Clic) El fine-tuning va en dos etapas porque una cabeza nueva produce gradientes enormes que romperían los filtros preentrenados. (Clic) Y BatchNorm queda fija porque con lotes de 32 sus estadísticas son ruidosas.</aside>
+<aside>Las tres redes comparten la misma receta y la misma estructura. El backbone es la red preentrenada en ImageNet sin su última capa, la que elegía entre mil clases: queda solo el extractor, que convierte la imagen de 256 por 256 en un mapa de 8 por 8 con 1.280 o 2.048 canales. Eso es lo único que cambia entre MobileNetV2, EfficientNetB0 y ResNet50. La cabeza es la parte nueva, nuestra: promedio global, dropout y una sola neurona sigmoide que da la probabilidad de que haya paneles. Tiene unos dos mil parámetros; la VGG16 de clase tiene 102,8 millones solo en su primera capa densa, y con 738 imágenes se las aprendería de memoria. Cada red se entrenó de tres formas. Transfer learning: se congela el extractor con los pesos de ImageNet y solo se entrena la cabeza. Fine-tuning: se parte de esa mejor cabeza y se descongela todo el extractor menos BatchNorm, con un learning rate cien veces menor. Y desde cero: la misma arquitectura con pesos al azar. (Clic) El fine-tuning va en dos etapas porque una cabeza nueva produce gradientes enormes que romperían los filtros preentrenados. (Clic) Y BatchNorm queda fija porque con lotes de 32 sus estadísticas son ruidosas.</aside>
+</section>
+<section id="mobilenetv2" class="claro" data-transition="fade">
+<p class="ceja a" style="--i:0;">04 · Backbone 1 de 3</p>
+<h2 class="a" style="--i:1;">MobileNetV2: liviana a propósito</h2>
+<div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
+<div class="col" style="width:880px;">
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-claro">no se vio en clase</p><h3 style="font-size:44px;">MobileNetV2</h3></div>
+<p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
+<div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-claro">1×1 expande ×6</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3 por canal</p><p class="mono tenue">→</p><p class="pill pill-claro">1×1 comprime</p></div>
+<p class="mono c-cielo-t a" style="--i:3; margin-top:16px; font-weight:600;">+ entrada: residual invertido (expande, filtra y comprime)</p>
+<p class="mono tenue a" style="--i:7; margin-top:44px;">F1 macro en val por modo</p>
+<div class="fila a" style="--i:7; gap:32px; margin-top:12px;">
+<div class="col" style="flex:1;"><p class="mono tenue">congelado</p><p class="n44 c-tinta" style="margin-top:6px;">0,706</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:8; width:70.6%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">fine-tuning</p><p class="n44 c-tinta" style="margin-top:6px;">0,811</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:9; width:81.1%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">desde cero</p><p class="n44 c-tinta" style="margin-top:6px;">0,431</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:10; width:43.1%; height:12px;"></div></div></div>
+</div>
+<p class="chico a" style="--i:8; margin-top:24px;">Fine-tuning: 16 errores de 162. Desde cero no aprende con 738 imágenes.</p>
+</div>
+<div class="col" style="flex:1;">
+<div class="a" style="--i:4; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>Convolución separable</h3><p class="chico" style="margin-top:4px;">Un 3×3 por canal y un 1×1 que mezcla los canales: unas ocho veces menos cálculo que un 3×3 común.</p></div>
+<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>Residual invertido</h3><p class="chico" style="margin-top:4px;">Al revés que ResNet: el bloque se ensancha adentro y la suma une los extremos angostos. La compresión final es lineal, sin ReLU.</p></div>
+<div class="a" style="--i:6; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>En nuestro TP</h3><p class="chico" style="margin-top:4px;">2,26 M de parámetros, 10 veces menos que ResNet50. Mapa final de 8×8×1.280; píxeles escalados a [−1, 1].</p></div>
+<div class="a" style="--i:7; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:16px 0;"><h3>Por qué la elegimos para las variantes</h3><p class="chico" style="margin-top:4px;">Es la más rápida de entrenar: cada estudio del notebook 11 cuesta poco.</p></div>
+</div>
+</div>
+<div class="pie"><p>notebooks/05_clasificacion_mobilenetv2.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
+<aside>MobileNetV2 no se vio en clase. Está pensada para celulares: su idea es partir la convolución en dos pasos baratos. Primero un filtro de 3 por 3 por cada canal, por separado, y después una convolución de 1 por 1 que mezcla los canales. Eso cuesta unas ocho veces menos que una convolución de 3 por 3 común. Su bloque es un residual invertido: expande los canales seis veces, filtra y vuelve a comprimir, y la suma conecta los extremos angostos, al revés que ResNet. Tiene 2,26 millones de parámetros, diez veces menos que ResNet50, y deja un mapa de 8 por 8 con 1.280 canales. En validación, con fine-tuning llega a F1 macro 0,811; desde cero no aprende. Como es la más rápida, la usamos para los estudios de variables que vemos más adelante.</aside>
+</section>
+<section id="efficientnetb0" class="oscuro" data-transition="fade">
+<p class="ceja a" style="--i:0;">04 · Backbone 2 de 3</p>
+<h2 class="a" style="--i:1;">EfficientNetB0: escalar con criterio</h2>
+<div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
+<div class="col" style="width:880px;">
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-cielo">vista en clase</p><h3 style="font-size:44px;">EfficientNetB0</h3></div>
+<p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
+<div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-gris">1×1 expande</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3 por canal</p><p class="mono tenue">→</p><p class="pill pill-sol">atención por canal</p><p class="mono tenue">→</p><p class="pill pill-gris">1×1 comprime</p></div>
+<p class="mono c-cielo a" style="--i:3; margin-top:16px; font-weight:600;">+ entrada: el bloque de MobileNetV2 (MBConv) con atención</p>
+<p class="mono tenue a" style="--i:7; margin-top:44px;">F1 macro en val por modo</p>
+<div class="fila a" style="--i:7; gap:32px; margin-top:12px;">
+<div class="col" style="flex:1;"><p class="mono tenue">congelado</p><p class="n44 c-claro" style="margin-top:6px;">0,700</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo cx" style="--i:8; width:70.0%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">fine-tuning</p><p class="n44 c-claro" style="margin-top:6px;">0,779</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo cx" style="--i:9; width:77.9%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">desde cero</p><p class="n44 c-claro" style="margin-top:6px;">0,346</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo cx" style="--i:10; width:34.6%; height:12px;"></div></div></div>
+</div>
+<p class="chico a" style="--i:8; margin-top:24px;">Fine-tuning: 19 errores de 162. Desde cero, casi todo lo da como «sin paneles».</p>
+</div>
+<div class="col" style="flex:1;">
+<div class="a" style="--i:4; border-top:1px solid rgba(244,239,230,.14); padding:16px 0;"><h3>Escalado compuesto</h3><p class="chico" style="margin-top:4px;">La familia B0 a B7 crece en profundidad, ancho y resolución a la vez, con un solo coeficiente. B0 es la base, la más chica.</p></div>
+<div class="a" style="--i:5; border-top:1px solid rgba(244,239,230,.14); padding:16px 0;"><h3>Atención por canal</h3><p class="chico" style="margin-top:4px;">Squeeze-and-excitation: promedia cada canal, una red mínima le da un peso entre 0 y 1 y lo reescala. Realza los canales útiles para esa imagen.</p></div>
+<div class="a" style="--i:6; border-top:1px solid rgba(244,239,230,.14); border-bottom:1px solid rgba(244,239,230,.14); padding:16px 0;"><h3>En nuestro TP</h3><p class="chico" style="margin-top:4px;">4,05 M de parámetros, mapa final de 8×8×1.280. Trae el preprocesado adentro: recibe píxeles de 0 a 255.</p></div>
+</div>
+</div>
+<div class="pie"><p>notebooks/07_clasificacion_efficientnet.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
+<aside>EfficientNetB0 parte del mismo bloque que MobileNetV2, el MBConv, y le agrega una atención por canal: promedia cada canal, una red mínima le asigna un peso entre 0 y 1 y lo reescala, así se realzan los canales útiles para esa imagen. La idea de la familia es el escalado compuesto: en vez de agrandar solo la profundidad, crece en profundidad, ancho y resolución a la vez con un solo coeficiente. B0 es la base. Tiene 4,05 millones de parámetros y trae el preprocesado incorporado. En validación, con fine-tuning llega a F1 macro 0,779.</aside>
+</section>
+<section id="resnet50" class="claro" data-transition="fade">
+<p class="ceja a" style="--i:0;">04 · Backbone 3 de 3</p>
+<h2 class="a" style="--i:1;">ResNet50: aprender solo la corrección</h2>
+<div class="fila" style="gap:64px; margin-top:44px; align-items:flex-start;">
+<div class="col" style="width:880px;">
+<div class="fila a" style="--i:2; gap:16px; align-items:center;"><p class="pill pill-cielo">vista en clase</p><h3 style="font-size:44px;">ResNet50</h3></div>
+<p class="mono tenue a" style="--i:3; margin-top:32px;">su bloque</p>
+<div class="fila a" style="--i:3; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap;"><p class="pill pill-claro">1×1 reduce</p><p class="mono tenue">→</p><p class="pill pill-cielo">3×3</p><p class="mono tenue">→</p><p class="pill pill-claro">1×1 expande</p></div>
+<p class="mono c-cielo-t a" style="--i:3; margin-top:16px; font-weight:600;">salida = F(x) + x</p>
+<p class="mono tenue a" style="--i:7; margin-top:44px;">F1 macro en val por modo</p>
+<div class="fila a" style="--i:7; gap:32px; margin-top:12px;">
+<div class="col" style="flex:1;"><p class="mono tenue">congelado</p><p class="n44 c-tinta" style="margin-top:6px;">0,771</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:8; width:77.1%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">fine-tuning</p><p class="n44 c-tinta" style="margin-top:6px;">0,848</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:9; width:84.8%; height:12px;"></div></div></div>
+<div class="col" style="flex:1;"><p class="mono tenue">desde cero</p><p class="n44 c-tinta" style="margin-top:6px;">0,387</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo-o cx" style="--i:10; width:38.7%; height:12px;"></div></div></div>
+</div>
+<p class="chico a" style="--i:8; margin-top:24px;">Fine-tuning: 12 errores de 162, la mejor de las tres. Es la finalista del enfoque CNN.</p>
+</div>
+<div class="col" style="flex:1;">
+<div class="a" style="--i:4; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>Conexión residual</h3><p class="chico" style="margin-top:4px;">El bloque aprende solo la corrección F(x) y le suma la entrada. El gradiente tiene un camino directo: por eso se pueden entrenar 50 capas.</p></div>
+<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>Cuello de botella</h3><p class="chico" style="margin-top:4px;">Reduce los canales, filtra con 3×3 y los devuelve: 16 bloques así, en cuatro etapas.</p></div>
+<div class="a" style="--i:6; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:16px 0;"><h3>En nuestro TP</h3><p class="chico" style="margin-top:4px;">23,6 M de parámetros, mapa final de 8×8×2.048. Preprocesado de Keras: RGB a BGR y resta de las medias de ImageNet.</p></div>
+</div>
+</div>
+<div class="pie"><p>notebooks/06_clasificacion_resnet50.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
+<aside>ResNet50, vista en clase, resuelve el problema de entrenar redes muy profundas con la conexión residual: cada bloque aprende solo la corrección F de x y le suma la entrada. Así el gradiente tiene un camino directo hacia atrás. Su bloque es un cuello de botella: reduce los canales con 1 por 1, filtra con 3 por 3 y los devuelve; son 16 bloques. Es la más grande de las tres, 23,6 millones de parámetros, y deja un mapa de 8 por 8 con 2.048 canales. En validación, con fine-tuning llega a F1 macro 0,848, la mejor de las CNN, y por eso es la finalista del enfoque.</aside>
 </section>
 <section id="vecnn" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">04 · Cómo ve una CNN</p>
@@ -753,6 +799,34 @@ dibujar();setInterval(tic,750);
 <p class="chico a" style="--i:9; margin-top:40px;">Además, cada imagen pesa en la pérdida según su <b class="c-sol">fuente × clase</b>: las 11 positivas de geo no quedan sepultadas bajo las 373 de solarpanels_hd.</p>
 <div class="pie"><p>En cada época la red ve una versión distinta de cada imagen · aumentacion.google_maps</p><p class="pag"></p></div>
 <aside>Con 738 imágenes la red se puede aprender el set de memoria. El augmentation hace que en cada época vea una versión distinta de cada imagen. Nuestra receta imita la diferencia entre una ortofoto limpia y una captura de mapa web: un techo no tiene arriba, así que rotamos y espejamos; variamos brillo y contraste; comprimimos en JPEG y desenfocamos a veces. Acá se ven aplicadas a una imagen real. Y para el desbalance, en lugar de Focal Loss, pesamos cada imagen según su combinación de fuente y clase: así las 11 positivas de geo cuentan tanto como las 373 de solarpanels_hd.</aside>
+</section>
+<section id="variantes" class="claro" data-transition="fade">
+<p class="ceja a" style="--i:0;">04 · Notebook 11 · Variables de la receta</p>
+<h2 class="a" style="--i:1;">Variantes de MobileNetV2: una cosa por vez</h2>
+<style>#variantes .tabla td, #variantes .tabla th { padding:.28em .5em; white-space:nowrap; }</style>
+<div class="fila" style="gap:48px; margin-top:32px; align-items:flex-start;">
+<div class="a" style="--i:2; width:1110px;">
+<table class="tabla">
+<tr><th>Variante</th><th>Qué cambia</th><th style="text-align:right;">F1 macro</th><th style="text-align:right;">Bal. acc.</th><th style="text-align:right;">FP</th><th style="text-align:right;">FN</th></tr>
+<tr style="background:#E4DCCB; font-weight:600;"><td class="mono" style="font-size:21px;">Referencia</td><td>receta común, fine-tuning</td><td style="text-align:right;">0,811</td><td style="text-align:right;">0,879</td><td style="text-align:right;">3</td><td style="text-align:right;">13</td></tr>
+<tr><td class="mono" style="font-size:21px;">sin_aug</td><td>sin augmentation</td><td style="text-align:right;">0,781</td><td style="text-align:right;">0,757</td><td style="text-align:right;">9</td><td style="text-align:right;">5</td></tr>
+<tr><td class="mono" style="font-size:21px;">sin_pesos</td><td>sin pesos de muestra</td><td style="text-align:right;">0,812</td><td style="text-align:right;">0,786</td><td style="text-align:right;">8</td><td style="text-align:right;">4</td></tr>
+<tr><td class="mono" style="font-size:21px;">pesos_clase</td><td>pesos solo por clase</td><td style="text-align:right;">0,836</td><td style="text-align:right;">0,850</td><td style="text-align:right;">5</td><td style="text-align:right;">7</td></tr>
+<tr><td class="mono" style="font-size:21px;">lr_cabeza_1e-4</td><td>LR de la cabeza 1e-4</td><td style="text-align:right;">0,780</td><td style="text-align:right;">0,829</td><td style="text-align:right;">5</td><td style="text-align:right;">13</td></tr>
+<tr style="color:#8F5606; font-weight:600;"><td class="mono" style="font-size:21px;">lr_ft_1e-4</td><td>LR del ajuste 1e-4 (×10)</td><td style="text-align:right;">0,657</td><td style="text-align:right;">0,618</td><td style="text-align:right;">15</td><td style="text-align:right;">2</td></tr>
+<tr><td class="mono" style="font-size:21px;">lr_ft_1e-6</td><td>LR del ajuste 1e-6 (÷10)</td><td style="text-align:right;">0,771</td><td style="text-align:right;">0,844</td><td style="text-align:right;">4</td><td style="text-align:right;">16</td></tr>
+<tr><td class="mono" style="font-size:21px;">sin_early_stopping</td><td>30 + 20 épocas completas</td><td style="text-align:right;">0,806</td><td style="text-align:right;">0,840</td><td style="text-align:right;">5</td><td style="text-align:right;">10</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1; gap:0;">
+<p class="chico a" style="--i:3; margin-bottom:18px;">Cada variante cambia <b class="c-tinta">un solo valor</b> y se compara con la misma referencia.</p>
+<div class="fragment" style="border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Lo que más mueve: el LR del ajuste</h3><p class="chico" style="margin-top:6px;">Con 1e-4 se rompen los filtros preentrenados: da «con paneles» en 15 de las 20 imágenes sin paneles.</p></div>
+<div class="fragment" style="border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Augmentation y pesos</h3><p class="chico" style="margin-top:6px;">Sin ellos suben las falsas alarmas, de 3 a 8 o 9: el modelo tiende a decir «con paneles».</p></div>
+<div class="fragment" style="border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:18px 0;"><h3>Con cuidado</h3><p class="chico" style="margin-top:6px;">Una imagen mueve el F1 macro unos 0,01 y hay una sola semilla: las diferencias chicas no son evidencia.</p></div>
+</div>
+</div>
+<div class="pie"><p>FP: falsas alarmas · FN: paneles perdidos · val elige el checkpoint y también reporta</p><p class="pag"></p></div>
+<aside>Para saber cuánto pesa cada decisión de la receta, en el notebook 11 tomamos MobileNetV2 con fine-tuning, la más rápida, y cambiamos un solo valor por vez: sacar el augmentation, sacar los pesos de muestra, pesar solo por clase, cambiar el learning rate de la cabeza o del ajuste, o entrenar todas las épocas sin early stopping. La referencia no se reentrena. (Clic) Lo que más mueve es el learning rate del ajuste: con 1e-4, diez veces más alto, se rompen los filtros preentrenados y el modelo marca paneles en 15 de las 20 imágenes sin paneles. (Clic) Sin augmentation o sin pesos, las falsas alarmas suben de 3 a 8 o 9. (Clic) Pero ojo: una sola imagen mueve el F1 macro alrededor de 0,01 y cada variante tiene una sola semilla, así que las diferencias chicas no son evidencia. Ninguna variante cambió la elección final.</aside>
 </section>
 <section id="yolo" class="oscuro" data-transition="fade">
 <div class="tile" style="position:absolute; left:128px; top:300px; width:480px; height:480px;"><img src="data:image/webp;base64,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" alt="Captura de Kingston agrandada a 640 px que entra a YOLO26n" style="width:480px; height:480px;"></div>
@@ -899,6 +973,36 @@ dibujar();
 <p class="chico a" style="--i:6; position:absolute; left:128px; top:812px; width:1664px;">Con paneles de 10 px, un error de 2 px en el borde ya cuesta un umbral: por eso mAP50-95 siempre es más bajo.</p>
 <div class="pie"><p>Arrastrá la caja punteada; desde la esquina cambia el tamaño</p><p class="pag"></p></div>
 <aside>¿Cuándo una caja predicha cuenta como acierto? Se mide con IoU: el área de la intersección sobre el área de la unión. En la animación, la caja verde es la anotación y la punteada es una predicción que se mueve; el número se recalcula en vivo. Para mAP50 alcanza con IoU de 0,5: mide si el modelo encuentra el panel. mAP50-95 promedia diez umbrales hasta 0,95 y exige que la caja calce casi perfecto, por eso es siempre más bajo y depende mucho de cómo dibujó cada caja quien anotó. El AP es el área bajo la curva precisión-recall; con una sola clase, mAP50 es directamente el AP de los paneles.</aside>
+</section>
+<section id="rcnn" class="claro" data-transition="fade">
+<p class="ceja a" style="--i:0;">05 · Notebook 19 · Detector de dos etapas</p>
+<h2 class="a" style="--i:1;">Un detector de dos etapas: Faster R-CNN</h2>
+<div class="fila" style="gap:48px; margin-top:44px; align-items:stretch;">
+<div class="col" style="width:820px; gap:24px;">
+<div class="tarjeta a" style="--i:2; padding:28px 32px;">
+<p class="mono tenue">YOLO · una etapa</p>
+<div class="fila" style="gap:16px; margin-top:16px; align-items:center;">
+<p class="pill pill-claro">imagen 640</p><p class="mono tenue">→</p><p class="pill pill-claro">8.400 puntos</p><p class="mono tenue">→</p><p class="pill pill-sol">cajas</p>
+</div>
+<p class="chico" style="margin-top:16px;">Caja y confianza en cada punto de la grilla, en una sola pasada.</p>
+</div>
+<div class="tarjeta fragment" style="padding:28px 32px;">
+<p class="mono tenue">Faster R-CNN · dos etapas</p>
+<div class="fila" style="gap:16px; margin-top:16px; align-items:center;">
+<p class="pill pill-claro">ResNet50+FPN</p><p class="mono tenue">→</p><p class="pill pill-cielo">RPN propone</p><p class="mono tenue">→</p><p class="pill pill-sol">clasifica</p>
+</div>
+<p class="chico" style="margin-top:16px;">Primero propone dónde puede haber un objeto; después decide si es panel y corrige la caja.</p>
+</div>
+<p class="chico a" style="--i:4;">Notebook 19 · ResNet50-FPN v2 de torchvision, desde COCO, en los mismos dos modos: <b>completo</b> y <b>backbone congelado</b>.</p>
+</div>
+<div class="col" style="flex:1; gap:0;">
+<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Igual que los YOLO</h3><p class="chico" style="margin-top:6px;">Split 738/162, 640 px, 50 épocas, paciencia 10, AdamW, semilla 42, mismo mAP y umbral 0,25 como clasificador.</p></div>
+<div class="a" style="--i:6; border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Distinto</h3><p class="chico" style="margin-top:6px;">Librería, LR 1e-4, batch 8, NMS 0,5 y augmentation: también es una comparación entre enfoques.</p></div>
+<div class="a" style="--i:7; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:18px 0;"><h3>Estado</h3><p class="chico" style="margin-top:6px;">Implementado y con tests. Sus resultados no están registrados en el repo y no participa de la elección ni del test.</p></div>
+</div>
+</div>
+<div class="pie"><p>notebooks/19_deteccion_faster_rcnn.ipynb · pdi_tp/faster_rcnn.py · val elige el checkpoint y también reporta</p><p class="pag"></p></div>
+<aside>La devolución de la entrega nos sugirió comparar los YOLO con un detector de dos etapas, y por eso agregamos el notebook 19 con Faster R-CNN. La diferencia de fondo: YOLO es de una etapa, predice caja y confianza en cada punto de la grilla en una sola pasada. (Clic) Faster R-CNN es de dos: la ResNet50 con FPN extrae características, una red de propuestas, la RPN, marca las regiones donde puede haber un objeto, y una segunda cabeza decide si cada región es un panel y ajusta la caja. Lo entrenamos desde COCO en los mismos dos modos que los YOLO. Mantuvimos el split, la resolución de 640, las épocas, la paciencia y la forma de medir el mAP; cambian la librería, el learning rate, el batch, el NMS y la augmentation, así que también es una comparación entre enfoques. Está implementado y con tests, pero sus resultados no están registrados en el repositorio, así que no presentamos cifras; y no participó de la elección del modelo final ni del test de Kingston.</aside>
 </section>
 <section id="vara" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">06 · Cómo se mide</p>
@@ -1679,36 +1783,6 @@ dibujar();
 <p class="chico fragment" style="margin-top:32px;">La receta común no salió a la primera: se unificó en <b class="c-sol">comun_v2</b> y se reentrenó todo.</p>
 <div class="pie"><p>Colab con GPU T4 · carpeta compartida de Drive · repositorio candeperles/PDI-TP</p><p class="pag"></p></div>
 <aside>Cuatro personas, sesiones de Colab que se cortan, una carpeta compartida y decenas de corridas: sin reglas, en una semana nadie sabe qué número salió de qué modelo. Por eso armamos un formato común de resultados donde nadie escribe métricas a mano, un verificador automático que corre en cada commit, una regla de que nada se borra, código compartido con 156 pruebas, recuperación desde checkpoints y todo cambio por pull request. (Clic) Y no salió a la primera: las primeras corridas usaban recetas distintas y no eran comparables; unificamos la receta y reentrenamos todo.</aside>
-</section>
-<section id="rcnn" class="claro" data-transition="fade">
-<p class="ceja a" style="--i:0;">Extra · Después de la devolución</p>
-<h2 class="a" style="--i:1;">Un detector de dos etapas: Faster R-CNN</h2>
-<div class="fila" style="gap:48px; margin-top:44px; align-items:stretch;">
-<div class="col" style="width:820px; gap:24px;">
-<div class="tarjeta a" style="--i:2; padding:28px 32px;">
-<p class="mono tenue">YOLO · una etapa</p>
-<div class="fila" style="gap:16px; margin-top:16px; align-items:center;">
-<p class="pill pill-claro">imagen 640</p><p class="mono tenue">→</p><p class="pill pill-claro">8.400 puntos</p><p class="mono tenue">→</p><p class="pill pill-sol">cajas</p>
-</div>
-<p class="chico" style="margin-top:16px;">Caja y confianza en cada punto de la grilla, en una sola pasada.</p>
-</div>
-<div class="tarjeta fragment" style="padding:28px 32px;">
-<p class="mono tenue">Faster R-CNN · dos etapas</p>
-<div class="fila" style="gap:16px; margin-top:16px; align-items:center;">
-<p class="pill pill-claro">ResNet50+FPN</p><p class="mono tenue">→</p><p class="pill pill-cielo">RPN propone</p><p class="mono tenue">→</p><p class="pill pill-sol">clasifica</p>
-</div>
-<p class="chico" style="margin-top:16px;">Primero propone dónde puede haber un objeto; después decide si es panel y corrige la caja.</p>
-</div>
-<p class="chico a" style="--i:4;">Notebook 19 · ResNet50-FPN v2 de torchvision, desde COCO, en los mismos dos modos: <b>completo</b> y <b>backbone congelado</b>.</p>
-</div>
-<div class="col" style="flex:1; gap:0;">
-<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Igual que los YOLO</h3><p class="chico" style="margin-top:6px;">Split 738/162, 640 px, 50 épocas, paciencia 10, AdamW, semilla 42, mismo mAP y umbral 0,25 como clasificador.</p></div>
-<div class="a" style="--i:6; border-top:1px solid #CFC4AE; padding:18px 0;"><h3>Distinto</h3><p class="chico" style="margin-top:6px;">Librería, LR 1e-4, batch 8, NMS 0,5 y augmentation: también es una comparación entre enfoques.</p></div>
-<div class="a" style="--i:7; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:18px 0;"><h3>Estado</h3><p class="chico" style="margin-top:6px;">Implementado y con tests. Sus resultados no están registrados en el repo y no participa de la elección ni del test.</p></div>
-</div>
-</div>
-<div class="pie"><p>notebooks/19_deteccion_faster_rcnn.ipynb · pdi_tp/faster_rcnn.py · val elige el checkpoint y también reporta</p><p class="pag"></p></div>
-<aside>La devolución de la entrega nos sugirió comparar los YOLO con un detector de dos etapas, y por eso agregamos el notebook 19 con Faster R-CNN. La diferencia de fondo: YOLO es de una etapa, predice caja y confianza en cada punto de la grilla en una sola pasada. (Clic) Faster R-CNN es de dos: la ResNet50 con FPN extrae características, una red de propuestas, la RPN, marca las regiones donde puede haber un objeto, y una segunda cabeza decide si cada región es un panel y ajusta la caja. Lo entrenamos desde COCO en los mismos dos modos que los YOLO. Mantuvimos el split, la resolución de 640, las épocas, la paciencia y la forma de medir el mAP; cambian la librería, el learning rate, el batch, el NMS y la augmentation, así que también es una comparación entre enfoques. Está implementado y con tests, pero sus resultados no están registrados en el repositorio, así que no presentamos cifras; y no participó de la elección del modelo final ni del test de Kingston.</aside>
 </section>
 <section id="limites" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">12 · Límites y validez</p>
