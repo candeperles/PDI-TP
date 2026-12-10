@@ -53,9 +53,10 @@ No se eligieron modelos después de mirar el test. La recuperación de las salid
 requirió repetir esa inferencia, como ya documenta el cierre de evaluación; no se afirma que hubo
 una única ejecución técnica ni se oculta la evaluación preliminar del 6/11.
 
-El control YOLOv8n a 256 px y el análisis numérico del efecto de la marca de agua siguen siendo
-limitaciones explícitas del informe. No bloquean la publicación de los resultados ya obtenidos
-del #54 ni se presentan como estudios ejecutados.
+El control YOLOv8n a 256 px se ejecutó el 10/11 (#36) y el informe lo usa como comparación a igual
+resolución contra las CNN. El análisis numérico del efecto de la marca de agua sigue siendo una
+limitación explícita del informe: no bloquea la publicación de los resultados ya obtenidos del #54
+ni se presenta como estudio ejecutado.
 
 ## Orden de Drive
 
