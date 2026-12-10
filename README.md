@@ -187,8 +187,8 @@ Interpretación aplicada en el informe:
 - Comparar los enfoques completos y explicitar las diferencias de supervisión, resolución y punto de operación.
 - Limitar las conclusiones a las configuraciones y los conjuntos evaluados; no atribuir una causa aislada
   a una comparación que cambia varios factores.
-- Mantener como trabajo pendiente el control de YOLOv8n a 256 px
-  ([#36](https://github.com/candeperles/PDI-TP/issues/36)), sin inventar sus resultados.
+- Usar el control de YOLOv8n a 256 px ([#36](https://github.com/candeperles/PDI-TP/issues/36)) como
+  comparación a igual resolución contra las CNN; la variante con backbone congelado no se corrió.
 
 ## Documentación
 
