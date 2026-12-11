@@ -40,8 +40,9 @@ de `PV01`, `geo` o `kingston`, cuya confianza de origen no está documentada aqu
 - **Negativo N06:** el equipo decidió el 06/11/2026 que no tiene paneles, según lo comunicado
   por la usuaria. Conservar la etiqueta original vacía y cerrar su revisión pendiente en el
   manifiesto. La decisión habilita su uso como negativo en los folds adicionales de Jamaica.
-- **Negativo N16:** conservar la anotación original y su marca de segunda revisión pendiente
-  antes de fijar el conjunto de evaluación. No corregir solo val por intuición.
+- **Negativo N16:** el 11/12/2026 se hizo la segunda revisión con los recortes vecinos de la
+  misma foto aérea: la estructura es una cubierta de vidrio, sin paneles. Se conserva la etiqueta
+  original vacía. El registro `revision_anotaciones.csv` conserva su estado `pendiente_segunda_revision`: cambiarlo cambia la huella de las particiones de la validación cruzada de Jamaica (N16 está en la validación no jamaicana) y los folds guardados dejarían de cargarse. Como la etiqueta original ya es 0 y las métricas globales la cuentan como negativa, ningún resultado cambia.
 - **Split:** mantenerlo. Cualquier cambio debe justificarse en un registro, ser
   compartido por el equipo y aplicarse antes de comparar experimentos.
 
@@ -54,8 +55,8 @@ imágenes RGB, clase única 0 (`panel`), etiquetas vacías para negativos y excl
 de Z01/línea 1. Conserva las cajas pequeñas y exporta la clase/confianza original por caja.
 No incorpora imágenes nuevas ni modifica el split. La auditoría original sigue informando
 una anotación inválida. Ver [detección con YOLOv8n](deteccion_yolov8n.md).
-Pendientes: segunda revisión de N16 con mayor contexto y confirmar con la
-cátedra si esperan conservar la incertidumbre de origen como etiquetas separadas.
+Pendiente: confirmar con la cátedra si esperan conservar la incertidumbre de origen como
+etiquetas separadas.
 La fusión definida aquí representa la tarea física de detectar paneles.
 
 Evidencia, muestra y límites: [revisión de anotaciones](revision_anotaciones.md).

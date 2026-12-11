@@ -90,7 +90,8 @@ El 06/11/2026 la usuaria comunicó la decisión del equipo: **N06 no tiene panel
 `revisado_equipo` y se conserva su etiqueta original vacía. En la CV se evalúa una vez y entra al
 entrenamiento de los otros cuatro folds como negativa. La comprobación inicial se había detenido
 por su revisión pendiente; se mantiene el control para cualquier nueva etiqueta dudosa de Jamaica.
-N16 no es de Jamaica y permanece en la validación no jamaicana, con su referencia provisional.
+N16 no es de Jamaica y permanece en la validación no jamaicana. Se revisó el 11/12 como sin paneles;
+su estado en el registro no se cambió para no alterar la huella de las particiones guardadas.
 
 ### Ejecutar y guardar la CV
 

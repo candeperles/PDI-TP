@@ -54,9 +54,9 @@ requirió repetir esa inferencia, como ya documenta el cierre de evaluación; no
 una única ejecución técnica ni se oculta la evaluación preliminar del 6/11.
 
 El control YOLOv8n a 256 px se ejecutó el 10/11 (#36) y el informe lo usa como comparación a igual
-resolución contra las CNN. El análisis numérico del efecto de la marca de agua sigue siendo una
-limitación explícita del informe: no bloquea la publicación de los resultados ya obtenidos del #54
-ni se presenta como estudio ejecutado.
+resolución contra las CNN. El diagnóstico de la marca de agua se ejecutó el 11/12 para los dos finalistas
+y ninguno la usa: ver [marca_de_agua_efecto.md](marca_de_agua_efecto.md). Las demás corridas no se
+midieron, y el informe lo declara como límite.
 
 ## Orden de Drive
 

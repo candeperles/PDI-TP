@@ -18,8 +18,8 @@ metadatos por caja, sin alterar originales ni generar un dataset de detección.
 Se omite únicamente la caja Z01 de ancho cero. Su imagen conserva siete cajas y es positiva.
 Se mantienen los IDs de origen y su confianza como metadatos.
 
-N06/N16 conservan `y_original=0`. El 6/11 el equipo revisó N06 como sin paneles; N16 sigue
-pendiente (ver [criterios_datos.md](criterios_datos.md)). Las métricas sobre las 162 imágenes y la
+N06/N16 conservan `y_original=0`. El equipo revisó N06 (6/11) y N16 (11/12) como sin
+paneles (ver [criterios_datos.md](criterios_datos.md)). Las métricas sobre las 162 imágenes y la
 selección por `val_loss` usan la etiqueta original; `metricas.json` trae además métricas sin estos dos casos.
 No se cambió el split ni se resolvieron sus dudas semánticas por entrenamiento.
 

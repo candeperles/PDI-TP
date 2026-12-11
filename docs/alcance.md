@@ -71,7 +71,7 @@ Además de la consigna: diagnóstico de la marca de agua de Google Maps (`04` y 
 1. **Clases.** En `solarpanels_hd`, 0/1/2 son niveles de confianza de la anotación: se usa una sola clase
    `panel` y la confianza original se conserva como metadato. Ver [criterios_datos.md](criterios_datos.md).
 2. **Datos.** No se modifican los originales. Se excluye solo la caja Z01 de ancho cero y se conservan las
-   cajas pequeñas. N06 fue revisado por el equipo como sin paneles; N16 sigue pendiente de segunda revisión.
+   cajas pequeñas. N06 y N16 fueron revisados por el equipo como sin paneles.
 3. **Clase positiva y umbrales.** Positiva = con paneles. Umbral 0.5 para las CNN y 0.25 sobre la máxima
    confianza de panel para los detectores; elegir otro umbral con las 23 imágenes de Jamaica de val no
    mejoró ([evaluación sobre Jamaica](evaluacion_jamaica.md)).
