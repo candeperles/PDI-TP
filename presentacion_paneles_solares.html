@@ -485,7 +485,7 @@ body:hover #ayuda { opacity: 1; }
 <p class="chico c-tinta" style="width:260px; font-weight:600;">Duplicados</p><p class="chico" style="flex:1;">Ninguno, ni por bytes ni por píxeles</p><p class="pill pill-claro">OK</p>
 </div>
 <div class="fila a" style="--i:8; gap:24px; align-items:center; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:14px 0;">
-<p class="chico c-tinta" style="width:260px; font-weight:600;">Negativos dudosos</p><p class="chico" style="flex:1;">N06 resuelto sin paneles; N16 pendiente</p><p class="pill pill-claro">Registrado</p>
+<p class="chico c-tinta" style="width:260px; font-weight:600;">Negativos dudosos</p><p class="chico" style="flex:1;">N06 y N16 resueltos sin paneles</p><p class="pill pill-claro">Registrado</p>
 </div>
 </div>
 <div class="col fragment" style="width:480px;">
@@ -495,7 +495,7 @@ body:hover #ayuda { opacity: 1; }
 </div>
 </div>
 <div class="pie"><p>pdi_tp/validacion.py · ningún original modificado: las correcciones se aplican en memoria</p><p class="pag"></p></div>
-<aside>Antes de entrenar auditamos cada archivo con un módulo propio, con tests. No tocamos ningún original: las correcciones se aplican en memoria y quedan documentadas. Lo más importante: las clases 0, 1 y 2 no son tipos de panel. Rastreamos el dataset original publicado en Scientific Data y confirmamos que son niveles de confianza del anotador; tratarlas como clases distintas hubiera sido un error silencioso. (Clic) Y un caso genuinamente ambiguo: N06. El equipo decidió que no tiene paneles, pero en la validación cruzada los dos modelos, que nunca la vieron, «ven» paneles.</aside>
+<aside>Antes de entrenar auditamos cada archivo con un módulo propio, con tests. No tocamos ningún original: las correcciones se aplican en memoria y quedan documentadas. Lo más importante: las clases 0, 1 y 2 no son tipos de panel. Rastreamos el dataset original publicado en Scientific Data y confirmamos que son niveles de confianza del anotador; tratarlas como clases distintas hubiera sido un error silencioso. (Clic) Y un caso genuinamente ambiguo: N06. El equipo decidió que no tiene paneles, pero en la validación cruzada los dos modelos, que nunca la vieron, «ven» paneles. Con N16 pasa lo mismo: es una cubierta de vidrio, sin paneles, y ResNet50 le da 0,999 en validación.</aside>
 </section>
 <section id="split" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">02 · El split</p>
@@ -544,11 +544,11 @@ body:hover #ayuda { opacity: 1; }
 <div class="tarjeta" style="flex:1; padding:24px;"><h3>Tapar la franja</h3><p class="chico" style="margin-top:8px;">en las de Jamaica que la tienen</p></div>
 <div class="tarjeta" style="flex:1; padding:24px;"><h3>Pegarla</h3><p class="chico" style="margin-top:8px;">en 131 imágenes con paneles de otras fuentes (prueba principal)</p></div>
 </div>
-<p class="chico tenue a" style="--i:7; margin-top:24px;">Si la predicción cambia más que en un grupo de control y cruza el umbral, el modelo mira la marca. Sus cifras no quedaron registradas en el repo.</p>
+<p class="chico a" style="--i:7; margin-top:24px;">Cada imagen recibe también una franja <b class="c-tinta">sin marca</b> como control. Efecto de la marca: <b class="c-tinta">+0,009</b> en ResNet50 y <b class="c-tinta">−0,011</b> en YOLO26n, con las mismas predicciones cambiadas que el control (4 y 7). <b class="c-sol-t">Ningún finalista usa la marca.</b></p>
 </div>
 </div>
-<div class="pie"><p>pdi_tp/marca_de_agua.py · detector de la barra gris y el logo, corrido sobre las 900 imágenes</p><p class="pag"></p></div>
-<aside>Otro atajo posible: la marca de agua. Las capturas de Google Maps tienen la barra de atribución al pie y las ortofotos no. Escribimos un detector y lo corrimos sobre las 900 imágenes: 49 tienen marca, todas de Jamaica, y 31 de ellas no tienen paneles. O sea: la marca podría delatar la respuesta. El notebook 13 hace dos experimentos sin reentrenar: (clic) tapar la franja desde la fila 222, y pegar una franja con marca en imágenes de otras fuentes. Si la predicción cambia más que en un grupo de control, el modelo está mirando la marca. Pegar es la prueba principal porque usa 131 imágenes y es pareada; cada prueba tiene un control con una franja sin marca, para separar el efecto de la marca del de tocar esa franja. El diagnóstico corre en solo lectura y no guarda sus tablas: no tenemos sus cifras registradas en el repo, así que no las presentamos.</aside>
+<div class="pie"><p>pdi_tp/marca_de_agua.py · notebook 13, prueba pegar en val · efecto en la probabilidad, IC 95 % por bootstrap</p><p class="pag"></p></div>
+<aside>Otro atajo posible: la marca de agua. Las capturas de Google Maps tienen la barra de atribución al pie y las ortofotos no. Nuestro detector la encontró en 49 imágenes, todas de Jamaica, y 31 de ellas sin paneles: la marca podría delatar la respuesta. Y el test de Kingston también es de Google Maps: 18 de sus 200 imágenes tienen la marca, así que había que medirlo antes. El notebook 13 lo mide sin reentrenar: (clic) tapa la franja desde la fila 222, o pega una franja con marca en 131 imágenes con paneles de otras fuentes. Tocar esa franja ya mueve algunas predicciones, por eso cada imagen recibe también una franja sin marca como control. Lo que cuenta es la diferencia entre las dos: el efecto de la marca. En los dos finalistas es de un punto o menos, +0,009 en ResNet50 y −0,011 en YOLO26n, con un intervalo que no muestra efecto en la dirección esperada, y cambian exactamente las mismas predicciones que con el control. Los modelos no usan la marca.</aside>
 </section>
 <section id="cnn" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">04 · Clasificadores</p>
@@ -714,7 +714,7 @@ dibujar();setInterval(tic,750);
 <div class="col" style="flex:1;"><p class="mono tenue">fine-tuning</p><p class="n44 c-claro" style="margin-top:6px;">0,779</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo cx" style="--i:9; width:77.9%; height:12px;"></div></div></div>
 <div class="col" style="flex:1;"><p class="mono tenue">desde cero</p><p class="n44 c-claro" style="margin-top:6px;">0,346</p><div class="barra-fondo" style="width:100%; height:12px; margin-top:10px;"><div class="barra b-cielo cx" style="--i:10; width:34.6%; height:12px;"></div></div></div>
 </div>
-<p class="chico a" style="--i:8; margin-top:24px;">Fine-tuning: 19 errores de 162. Desde cero, casi todo lo da como «sin paneles».</p>
+<p class="chico a" style="--i:8; margin-top:24px;">Fine-tuning: 19 errores de 162, la tercera de las tres CNN (MobileNetV2 0,811 y ResNet50 0,848). Desde cero, casi todo lo da como «sin paneles».</p>
 </div>
 <div class="col" style="flex:1;">
 <div class="a" style="--i:4; border-top:1px solid rgba(244,239,230,.14); padding:16px 0;"><h3>Escalado compuesto</h3><p class="chico" style="margin-top:4px;">La familia B0 a B7 crece en profundidad, ancho y resolución a la vez, con un solo coeficiente. B0 es la base, la más chica.</p></div>
@@ -723,7 +723,7 @@ dibujar();setInterval(tic,750);
 </div>
 </div>
 <div class="pie"><p>notebooks/07_clasificacion_efficientnet.ipynb · Val elige el checkpoint y también reporta · receta comun_v2</p><p class="pag"></p></div>
-<aside>EfficientNetB0 parte del mismo bloque que MobileNetV2, el MBConv, y le agrega una atención por canal: promedia cada canal, una red mínima le asigna un peso entre 0 y 1 y lo reescala, así se realzan los canales útiles para esa imagen. La idea de la familia es el escalado compuesto: en vez de agrandar solo la profundidad, crece en profundidad, ancho y resolución a la vez con un solo coeficiente. B0 es la base. Tiene 4,05 millones de parámetros y trae el preprocesado incorporado. En validación, con fine-tuning llega a F1 macro 0,779.</aside>
+<aside>EfficientNetB0 parte del mismo bloque que MobileNetV2, el MBConv, y le agrega una atención por canal: promedia cada canal, una red mínima le asigna un peso entre 0 y 1 y lo reescala, así se realzan los canales útiles para esa imagen. La idea de la familia es el escalado compuesto: en vez de agrandar solo la profundidad, crece en profundidad, ancho y resolución a la vez con un solo coeficiente. B0 es la base. Tiene 4,05 millones de parámetros y trae el preprocesado incorporado. En validación, con fine-tuning llega a F1 macro 0,779: es la más baja de las tres CNN, detrás de MobileNetV2 con 0,811 y ResNet50 con 0,848.</aside>
 </section>
 <section id="resnet50" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">04 · Backbone 3 de 3</p>
@@ -1383,7 +1383,7 @@ dibujar();
 <p class="ceja a" style="--i:0;">07 · Preentrenamiento y ajuste</p>
 <h2 class="a" style="--i:1;">Red × modo, de un vistazo</h2>
 <div class="pie"><p>Presencia de paneles en las 162 imágenes de val · más intenso es mejor · clic en una métrica para cambiar</p><p class="pag"></p></div>
-<aside>Este es el mapa red por modo del informe. Cada celda es una corrida completa sobre las 162 imágenes de validación, más intensa cuanto mejor. La métrica se elige con los botones: F1 macro, balanced accuracy, AUC o cantidad de errores. Fila por fila se repite el patrón: la columna de ajuste completo es la más intensa en las seis redes, y la de sin preentrenar, la más pálida. Los detectores no se entrenaron sin preentrenar. Recordar que val eligió los checkpoints y también se usa para reportar, con una semilla por corrida.</aside>
+<aside>Lo mismo en el mapa del informe, con las seis redes juntas: cada celda es una corrida sobre las 162 imágenes de val. (Un clic en Errores.) El patrón se repite en cualquier métrica: la columna de ajuste completo es la más intensa en las seis redes. Los detectores no se entrenaron sin preentrenar.</aside>
 </section>
 <section id="cv" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">09 · Validación cruzada en Jamaica</p>
@@ -1416,12 +1416,9 @@ dibujar();
 <p class="chico a" style="--i:5; margin-top:20px;">Cada fold arranca de ImageNet o COCO, nunca de las corridas originales, que ya vieron Jamaica.</p>
 </div>
 </div>
-<div class="tarjeta-d fragment" style="margin-top:40px; padding:24px 32px; border:2px solid #F2A93B;">
-<h3>Un bug que encontramos en el camino</h3>
-<p class="chico" style="margin-top:8px;">En scikit-learn 1.7.2, StratifiedGroupKFold(shuffle=True) permutaba los recuentos de clase sin permutar las imágenes. Lo resolvimos permutando los IDs de grupo con semilla 42 y shuffle=False, con un test de regresión.</p>
-</div>
+<p class="mono tenue a" style="--i:6; margin-top:40px;">En el camino esquivamos un bug de StratifiedGroupKFold(shuffle=True) en scikit-learn 1.7.2 y lo dejamos cubierto con un test de regresión.</p>
 <div class="pie"><p>ResNet50 fine-tuning, YOLO11n y YOLO26n completos: 15 folds íntegros</p><p class="pag"></p></div>
-<aside>Con solo 23 imágenes de Jamaica en validación no se puede elegir entre modelos parecidos. Entonces hicimos validación cruzada con las 172 imágenes de Jamaica, en 5 folds agrupados por zona espacial y estratificados por clase. En cada vuelta se entrena con todo el train no jamaicano más cuatro folds, y se predice el quinto. El detalle clave: el fold que se evalúa no elige el checkpoint; eso lo hace el val no jamaicano, si no las predicciones fuera de fold serían optimistas. Y cada fold arranca de ImageNet o COCO, nunca de los pesos originales. (Clic) En el camino encontramos un bug en scikit-learn 1.7.2: con shuffle=True, StratifiedGroupKFold producía folds con proporciones de positivos muy distintas. Lo resolvimos y dejamos un test que controla la regresión.</aside>
+<aside>Con solo 23 imágenes de Jamaica en validación no se puede elegir entre modelos parecidos. Entonces hicimos validación cruzada con las 172 imágenes de Jamaica, en 5 folds agrupados por zona espacial y estratificados por clase. En cada vuelta se entrena con todo el train no jamaicano más cuatro folds, y se predice el quinto. El detalle clave: el fold que se evalúa no elige el checkpoint; eso lo hace el val no jamaicano, si no las predicciones fuera de fold serían optimistas. Y cada fold arranca de ImageNet o COCO, nunca de los pesos originales. En el camino encontramos un bug en scikit-learn, que esquivamos y dejamos cubierto con un test.</aside>
 </section>
 <section id="eleccion" class="claro" data-transition="fade">
 <iframe class="embed" sandbox="allow-scripts" title="Gráfico interactivo" style="position:absolute; left:912px; top:291px; width:880px; height:480px;; border:0;" srcdoc="&lt;!DOCTYPE html&gt;
@@ -1506,7 +1503,7 @@ dibujar();
 </div>
 <p class="chico" style="position:absolute; left:912px; top:795px; width:880px;">Mover el umbral no cambia la elección: 0,15 en YOLO26n sumaba +1,4 puntos, IC [−1,6; +4,7]. Entre detectores desempató el tiempo: 699 s contra 721 s por fold.</p>
 <div class="pie"><p>172 imágenes, 69 con paneles · 2.000 remuestreos de imágenes, semilla 42</p><p class="pag"></p></div>
-<aside>Resultado de la validación cruzada: balanced accuracy fuera de fold con su intervalo de confianza. YOLO26n 0,925, YOLO11n 0,882 y ResNet50 0,838. La diferencia de YOLO26n contra ResNet50 es clara: el intervalo no incluye el cero. Pero contra YOLO11n no es concluyente. Para ese caso teníamos un desempate fijado de antemano: la menor mediana de tiempo por fold, y ganó YOLO26n, 699 contra 721 segundos; es una diferencia chica que no prueba una ventaja general de velocidad. El gráfico de la derecha recorre todos los umbrales con las predicciones reales: los puntos marcan los umbrales de referencia. Probamos mover el umbral de YOLO26n a 0,15, pero la mejora no era clara, así que conservamos 0,25 y 0,5. (Clic) Esos dos son los finalistas que van al test.</aside>
+<aside>Balanced accuracy fuera de fold: YOLO26n 0,925, YOLO11n 0,882 y ResNet50 0,838. Tres ideas. Uno: YOLO26n le gana claro a ResNet50, el intervalo no incluye el cero. Dos: contra YOLO11n no es concluyente, así que aplicamos el desempate fijado de antemano, el tiempo por fold, y ganó YOLO26n. Tres: mover el umbral no cambia la elección; el gráfico lo recorre entero. (Clic) ResNet50 con 0,5 y YOLO26n con 0,25 van al test.</aside>
 </section>
 <section id="kingston" class="marino" data-transition="magic">
 <p class="ceja a" style="--i:0;">10 · Test de Kingston</p>
@@ -1791,12 +1788,12 @@ dibujar();
 <div class="a" style="--i:2; border-top:1px solid #CFC4AE; padding:20px 0;"><h3>Validación optimista</h3><p class="chico" style="margin-top:6px;">Val eligió checkpoints y finalistas, y también reporta.</p></div>
 <div class="a" style="--i:3; border-top:1px solid #CFC4AE; padding:20px 0;"><h3>Una sola semilla</h3><p class="chico" style="margin-top:6px;">No medimos la variación entre entrenamientos: pocas centésimas pueden ser ruido.</p></div>
 <div class="a" style="--i:4; border-top:1px solid #CFC4AE; padding:20px 0;"><h3>Jamaica es chica</h3><p class="chico" style="margin-top:6px;">23 imágenes en val y 172 en CV: intervalos anchos y recortes que dependen entre sí.</p></div>
-<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:20px 0;"><h3>Etiquetas con incertidumbre</h3><p class="chico" style="margin-top:6px;">17 cajas dudosas, 37 fragmentos, N16 abierto y un test anotado por una persona.</p></div>
+<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:20px 0;"><h3>Etiquetas con incertidumbre</h3><p class="chico" style="margin-top:6px;">17 cajas dudosas, 37 fragmentos y un test anotado por una persona.</p></div>
 <div class="a" style="--i:6; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:20px 0;"><h3>Enfoques, no arquitecturas</h3><p class="chico" style="margin-top:6px;">YOLO tuvo cajas y 640 px; la CNN, etiquetas y 256 px. A 256 px, YOLOv8n y ResNet50 empatan en val (F1 macro 0,846 y 0,848).</p></div>
-<div class="a" style="--i:7; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:20px 0;"><h3>Pendientes declarados</h3><p class="chico" style="margin-top:6px;">La marca de agua está implementada, sin cifras registradas. El control 256 contra 640 px no se corrió con backbone congelado.</p></div>
+<div class="a" style="--i:7; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:20px 0;"><h3>Pendientes declarados</h3><p class="chico" style="margin-top:6px;">La marca de agua se midió solo en los dos finalistas. El control 256 contra 640 px no se corrió con backbone congelado.</p></div>
 </div>
 <div class="pie"><p>Hubo una evaluación preliminar del test (6/11) y una inferencia repetida de ResNet50 para recuperar una salida</p><p class="pag"></p></div>
-<aside>Igual de importante que los resultados es lo que no podemos afirmar. Validación es optimista porque eligió checkpoints y también reporta. Hay una sola semilla por corrida. Jamaica es chica y los recortes vecinos dependen entre sí, así que los intervalos parecen más estrechos de lo que son. Las etiquetas tienen incertidumbre y el test lo anotó una persona. Comparamos enfoques completos, no arquitecturas: no podemos atribuir la ventaja solo a YOLO. De hecho, cuando entrenamos YOLOv8n a 256 píxeles, la misma resolución que las CNN, queda prácticamente empatado con ResNet50 en validación: F1 macro 0,846 contra 0,848. Buena parte de la ventaja viene de la resolución. Y quedan pendientes declarados: el diagnóstico de la marca de agua está implementado pero sin cifras registradas, así que no las presentamos. También dejamos registrado que hubo una evaluación preliminar del test y que repetimos la inferencia de ResNet50 para recuperar una salida perdida, sin ajustar nada a partir del test.</aside>
+<aside>Igual de importante que los resultados es lo que no podemos afirmar. Validación es optimista porque eligió checkpoints y también reporta. Hay una sola semilla por corrida. Jamaica es chica y los recortes vecinos dependen entre sí, así que los intervalos parecen más estrechos de lo que son. Las etiquetas tienen incertidumbre y el test lo anotó una persona. Comparamos enfoques completos, no arquitecturas: no podemos atribuir la ventaja solo a YOLO. De hecho, cuando entrenamos YOLOv8n a 256 píxeles, la misma resolución que las CNN, queda prácticamente empatado con ResNet50 en validación: F1 macro 0,846 contra 0,848. Buena parte de la ventaja viene de la resolución. Y quedan pendientes declarados: la marca de agua la medimos solo en los dos finalistas, y el control a 256 píxeles no se corrió con backbone congelado. También dejamos registrado que hubo una evaluación preliminar del test y que repetimos la inferencia de ResNet50 para recuperar una salida perdida, sin ajustar nada a partir del test.</aside>
 </section>
 <section id="conclusiones" class="oscuro" data-transition="fade">
 <p class="ceja a" style="--i:0;">13 · Conclusiones</p>

@@ -54,8 +54,19 @@ binario pasa a considerarla negativa (`y = 0`) sin revisión pendiente, incluida
 en el entrenamiento y la evaluación de la validación cruzada adicional de Jamaica.
 
 La observación inicial de la tabla anterior se conserva como historial. Esta resolución documenta
-la decisión comunicada por el equipo; no afirma una nueva confirmación visual de Codex. N16 sigue
-pendiente de segunda revisión. Las imágenes, las etiquetas originales y el split se mantienen.
+la decisión comunicada por el equipo; no afirma una nueva confirmación visual de Codex.
+Las imágenes, las etiquetas originales y el split se mantienen.
+
+### Segunda revisión de N16 (11/12/2026)
+
+N16 se revisó junto con los recortes vecinos de la misma foto aérea (`solarpanels_hd_1`), que
+tienen paneles etiquetados: módulos azul oscuro con grilla de celdas sobre techos de tejas. La
+estructura de N16 es más clara, de tres o cuatro paños grandes sobre una cubierta plana: una
+cubierta de vidrio o lucernario. **N16 no tiene paneles**: se conserva la etiqueta original vacía.
+Los modelos la ven como positiva (ResNet50 con fine-tuning 0,999 y YOLO26n 0,67 en val), así que
+sigue contando como un falso positivo.
+
+El registro `revision_anotaciones.csv` conserva su estado `pendiente_segunda_revision`: cambiarlo cambia la huella de las particiones de la validación cruzada de Jamaica (N16 está en la validación no jamaicana) y los folds guardados dejarían de cargarse. Como la etiqueta original ya es 0 y las métricas globales la cuentan como negativa, ningún resultado cambia.
 
 ## Cómo mirar los casos juntos
 

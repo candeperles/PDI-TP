@@ -80,7 +80,8 @@ Usar una sesión nueva al cambiar de entorno: **TensorFlow** para CNN,
 **Ultralytics 8.3.221** para YOLOv8n/YOLO11n, **8.4.184** para YOLO26n y el PyTorch de Colab
 (`requirements-rcnn.txt`) para Faster R-CNN.
 No mezclar `requirements.txt` (exploración) con los requisitos de entrenamiento.
-El diagnóstico de marca de agua del 13 todavía no admite YOLO26n.
+Para medir YOLO26n en el diagnóstico de marca de agua del 13, la sesión necesita `requirements-yolo26.txt` (Ultralytics 8.4.184).
+Resultados de los finalistas: [docs/marca_de_agua_efecto.md](docs/marca_de_agua_efecto.md).
 
 Dejar `REPETIR=False` para conservar corridas completas. `REPETIR=True` archiva y vuelve a entrenar.
 La recuperación de una corrida interrumpida depende del notebook: ver la

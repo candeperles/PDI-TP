@@ -82,7 +82,8 @@ crea nada en la carpeta compartida de Drive.
 - Los controles numéricos no prueban que las cajas estén completas ni que cada
   anotación corresponda visualmente a un panel. Hace falta revisión visual del equipo.
 - Antes de entrenar: aplicar los criterios documentados a una copia derivada y
-  resolver la segunda revisión de N06/N16. Mantener los originales y el split.
+  resolver la segunda revisión de N06/N16 (resueltas: ver `criterios_datos.md`). Mantener los
+  originales y el split.
 
 ## Verificación del código
 

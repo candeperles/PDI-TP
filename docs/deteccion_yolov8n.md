@@ -13,8 +13,7 @@ Se utilizan únicamente las 900 imágenes existentes y el split fijo 738/162. La
 derivada local convierte las imágenes a RGB y las anotaciones a una sola clase `panel`.
 Se aplica la auditoría compartida: excluir solo Z01/línea 1, conservar las cajas pequeñas
 y guardar la clase y confianza originales en `cajas_derivadas.csv`. Los negativos mantienen
-su etiqueta vacía; N06 fue revisado por el equipo como sin paneles y N16 sigue con referencia
-provisional. No se agregan imágenes ni
+su etiqueta vacía; N06 y N16 fueron revisados por el equipo como sin paneles. No se agregan imágenes ni
 se modifican originales o splits.
 
 Las dos variantes parten independientemente de `yolov8n.pt` (COCO):
