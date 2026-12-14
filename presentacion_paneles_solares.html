@@ -223,6 +223,21 @@ h3 {
 @keyframes count { from { --n: 0 } }
 .n { animation: count 1.4s ease-out both; }
 
+/* Globito con la definición al pasar el mouse por un paso (placa 19) */
+.pill[data-def] { position: relative; cursor: help; z-index: 5; }
+.pill[data-def]::after {
+  content: attr(data-def);
+  position: absolute; left: 0; top: calc(100% + 14px);
+  width: 460px; white-space: normal;
+  font: 400 21px/1.4 'Inter', Arial, sans-serif; color: #F4EFE6;
+  background: #0E1726; border-radius: 12px; padding: 14px 18px;
+  box-shadow: 0 8px 24px rgba(14,23,38,.25);
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.pill[data-def]:hover::after { opacity: 1; transform: none; }
+.pill[data-def].derecha::after { left: auto; right: 0; }
+
 /* Pasos al ritmo del orador */
 .fragment { opacity: 0; transform: translateY(20px); transition: opacity .45s ease, transform .45s ease; }
 .fragment.visible { opacity: 1; transform: none; }
@@ -988,10 +1003,9 @@ dibujar();
 <div class="tarjeta fragment" style="padding:20px 32px;">
 <p class="mono tenue">Faster R-CNN · dos etapas</p>
 <div class="fila" style="gap:12px; margin-top:16px; align-items:center;">
-<p class="pill pill-claro">ResNet50</p><p class="mono tenue">→</p><p class="pill pill-claro">FPN</p><p class="mono tenue">→</p><p class="pill pill-cielo">RPN propone</p><p class="mono tenue">→</p><p class="pill pill-sol">clasifica</p>
+<p class="pill pill-claro" data-def="Backbone: la misma ResNet50 que usamos para clasificar. Extrae los mapas de características de la imagen.">ResNet50</p><p class="mono tenue">→</p><p class="pill pill-claro" data-def="Red piramidal de características: combina los mapas finos (detalle) y los gruesos (significado). Sirve para objetos chicos, como nuestros paneles de 10 px. Misma idea que las tres grillas de YOLO.">FPN</p><p class="mono tenue">→</p><p class="pill pill-cielo" data-def="Red de propuestas (1.ª etapa): en cada posición prueba cajas de referencia (anchors) de varios tamaños. Predice si hay «algo» o es fondo, y cómo correr la caja. Las mejores pasan tras un NMS.">RPN propone</p><p class="mono tenue">→</p><p class="pill derecha pill-sol" data-def="Cabeza (2.ª etapa): con cada propuesta decide si es panel o fondo y vuelve a ajustar la caja. Al final, otro NMS saca los duplicados.">clasifica</p>
 </div>
 <p class="chico" style="margin-top:12px;">Primero propone dónde puede haber un objeto; después decide si es panel y corrige la caja.</p>
-<div style="display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin-top:12px; font-size:20px; line-height:1.3;"><p class="mono c-tinta" style="font-weight:600; font-size:20px;">FPN</p><p>combina los mapas finos (detalle) y gruesos (significado): sirve para objetos chicos, como las grillas de YOLO.</p><p class="mono c-tinta" style="font-weight:600; font-size:20px;">RPN</p><p>en cada posición prueba cajas de referencia (anchors): ¿algo o fondo?, y cómo correrlas. NMS.</p><p class="mono c-tinta" style="font-weight:600; font-size:20px;">Cabeza</p><p>con cada propuesta decide panel o fondo y reajusta la caja. Otro NMS saca duplicados.</p></div>
 </div>
 <p class="chico a" style="--i:4;">Notebook 19 · ResNet50-FPN v2 de torchvision, desde COCO, en los mismos dos modos: <b>completo</b> y <b>backbone congelado</b>.</p>
 </div>
