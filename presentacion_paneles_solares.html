@@ -976,21 +976,22 @@ dibujar();
 <section id="rcnn" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">05 · Notebook 19 · Detector de dos etapas</p>
 <h2 class="a" style="--i:1;">Un detector de dos etapas: Faster R-CNN</h2>
-<div class="fila" style="gap:48px; margin-top:44px; align-items:stretch;">
-<div class="col" style="width:820px; gap:24px;">
-<div class="tarjeta a" style="--i:2; padding:28px 32px;">
+<div class="fila" style="gap:48px; margin-top:32px; align-items:stretch;">
+<div class="col" style="width:820px; gap:16px;">
+<div class="tarjeta a" style="--i:2; padding:20px 32px;">
 <p class="mono tenue">YOLO · una etapa</p>
 <div class="fila" style="gap:16px; margin-top:16px; align-items:center;">
 <p class="pill pill-claro">imagen 640</p><p class="mono tenue">→</p><p class="pill pill-claro">8.400 puntos</p><p class="mono tenue">→</p><p class="pill pill-sol">cajas</p>
 </div>
 <p class="chico" style="margin-top:16px;">Caja y confianza en cada punto de la grilla, en una sola pasada.</p>
 </div>
-<div class="tarjeta fragment" style="padding:28px 32px;">
+<div class="tarjeta fragment" style="padding:20px 32px;">
 <p class="mono tenue">Faster R-CNN · dos etapas</p>
 <div class="fila" style="gap:12px; margin-top:16px; align-items:center;">
 <p class="pill pill-claro">ResNet50</p><p class="mono tenue">→</p><p class="pill pill-claro">FPN</p><p class="mono tenue">→</p><p class="pill pill-cielo">RPN propone</p><p class="mono tenue">→</p><p class="pill pill-sol">clasifica</p>
 </div>
-<p class="chico" style="margin-top:16px;">Primero propone dónde puede haber un objeto; después decide si es panel y corrige la caja.</p>
+<p class="chico" style="margin-top:12px;">Primero propone dónde puede haber un objeto; después decide si es panel y corrige la caja.</p>
+<div style="display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin-top:12px; font-size:20px; line-height:1.3;"><p class="mono c-tinta" style="font-weight:600; font-size:20px;">FPN</p><p>combina los mapas finos (detalle) y gruesos (significado): sirve para objetos chicos, como las grillas de YOLO.</p><p class="mono c-tinta" style="font-weight:600; font-size:20px;">RPN</p><p>en cada posición prueba cajas de referencia (anchors): ¿algo o fondo?, y cómo correrlas. NMS.</p><p class="mono c-tinta" style="font-weight:600; font-size:20px;">Cabeza</p><p>con cada propuesta decide panel o fondo y reajusta la caja. Otro NMS saca duplicados.</p></div>
 </div>
 <p class="chico a" style="--i:4;">Notebook 19 · ResNet50-FPN v2 de torchvision, desde COCO, en los mismos dos modos: <b>completo</b> y <b>backbone congelado</b>.</p>
 </div>
@@ -1022,8 +1023,8 @@ dibujar();
 <div class="tarjeta-d fragment" style="flex:1; padding:20px;"><h3>Recall sin paneles</h3><p class="chico" style="margin-top:8px; font-size:22px;">De las vacías, ¿cuántas reconoció? Bajo = falsas alarmas.</p></div>
 <div class="tarjeta-d fragment" style="flex:1; padding:20px; border:2px solid #F2A93B;"><h3>Balanced acc.</h3><p class="chico" style="margin-top:8px; font-size:22px;">Promedio de los dos recalls. No depende de la proporción de clases. Elige en Jamaica y en el test.</p></div>
 <div class="tarjeta-d fragment" style="flex:1; padding:20px;"><h3>Precisión</h3><p class="chico" style="margin-top:8px; font-size:22px;">Cuando dice «con paneles», ¿cuántas veces tiene razón?</p></div>
-<div class="tarjeta-d fragment" style="flex:1; padding:20px; border:2px solid #F2A93B;"><h3>F1 macro</h3><p class="chico" style="margin-top:8px; font-size:22px;">Junta precisión y recall, mismo peso a las dos clases. Ordena en val.</p></div>
-<div class="tarjeta-d fragment" style="flex:1; padding:20px;"><h3>AUC</h3><p class="chico" style="margin-top:8px; font-size:22px;">No depende del umbral: compara CNN (0,5) con YOLO (0,25).</p></div>
+<div class="tarjeta-d fragment" style="flex:1; padding:20px; border:2px solid #F2A93B;"><h3>F1 macro</h3><p class="chico" style="margin-top:8px; font-size:22px;">Junta precisión y recall. Promedia el F1 de las dos clases. Ordena en val.</p></div>
+<div class="tarjeta-d fragment" style="flex:1; padding:20px;"><h3>AUC</h3><p class="chico" style="margin-top:8px; font-size:22px;">Probabilidad de que una imagen con paneles reciba más puntaje que una sin paneles. No depende del umbral: compara CNN (0,5) con YOLO (0,25).</p></div>
 </div>
 <div class="pie"><p>Trivial sobre las 162 de val · criterios fijados antes de evaluar · val eligió los checkpoints: es optimista</p><p class="pag"></p></div>
 <aside>Antes de mostrar resultados, la vara. En validación, 142 de 162 imágenes tienen paneles. Un «modelo» que dice siempre «con paneles» sin mirar nada acierta el 87,7 %. La accuracy sola premia esa trampa. Por eso usamos métricas que no se dejan engañar: la balanced accuracy de ese modelo trivial es 0,5 y su F1 macro 0,467. (Clics) Recall, recall de la clase sin paneles, F1 macro para ordenar en validación, balanced accuracy para Jamaica y el test, donde cambia la proporción de clases, y AUC, que no depende del umbral y permite comparar la CNN con umbral 0,5 contra YOLO con 0,25.</aside>
@@ -1509,12 +1510,13 @@ dibujar();
 <p class="ceja a" style="--i:0;">10 · Test de Kingston</p>
 <h2 class="a" style="--i:1;">200 capturas que ningún modelo había visto</h2>
 <div class="a" style="--i:2; position:absolute; left:128px; top:300px; width:760px;">
-<p class="mono" style="color:#F2A93B;">antes de mirar el test</p>
+<p class="mono" style="color:#F2A93B;">cómo está armado</p>
+<p class="chico" style="margin-top:12px; color:#F4EFE6;">125 con paneles y 75 sin · 178 cajas anotadas por una persona</p>
+<p class="mono" style="margin-top:36px; color:#F2A93B;">antes de mirar el test</p>
 <p class="chico" style="margin-top:20px; color:#F4EFE6;">✓ Modelos y umbrales fijados con la validación cruzada</p>
 <p class="chico" style="margin-top:12px; color:#F4EFE6;">✓ Pesos entrenados solo con las 738 imágenes de train</p>
 <p class="chico" style="margin-top:12px; color:#F4EFE6;">✓ Las 200 imágenes verificadas por SHA-256</p>
 <p class="chico" style="margin-top:12px; color:#F4EFE6;">✓ Comprobado que se cargan los mismos modelos</p>
-<p class="chico" style="margin-top:32px; color:#C9D9E8;">125 con paneles y 75 sin · 178 cajas anotadas por una persona</p>
 </div>
 <div class="fragment" style="position:absolute; left:0; top:0; width:100%; height:100%;">
 <p id="k-resnet" class="grande" style="position:absolute; left:1000px; top:300px; width:380px; font-size:160px; color:#9CCDF0;">63</p>
@@ -1524,7 +1526,7 @@ dibujar();
 <p class="chico" style="position:absolute; left:1000px; top:540px; width:380px; color:#C9D9E8;">clasificador · umbral 0,5 · 256 px</p>
 <p class="chico" style="position:absolute; left:1420px; top:540px; width:380px; color:#C9D9E8;">detector · umbral 0,25 · 640 px</p>
 </div>
-<p class="chico fragment" style="position:absolute; left:128px; top:800px; width:1664px; color:#F4EFE6;"><b>Comparamos enfoques completos, no arquitecturas:</b> el detector aprendió con cajas y a 640 px; la CNN, con una etiqueta por imagen y a 256 px.</p>
+<p class="chico fragment" style="position:absolute; left:128px; top:800px; width:1664px; color:#F4EFE6;"><b>Comparamos enfoques completos, no arquitecturas:</b> el detector aprendió con cajas y a 640 px; la CNN, con una etiqueta por imagen y a 256 px. <b>La ventaja no se puede atribuir solo a la arquitectura.</b></p>
 <div class="pie"><p>Test de Kingston · 200 capturas nuevas de Google Maps</p><p class="pag"></p></div>
 <aside>La prueba final. Doscientas capturas de Kingston que ningún modelo había visto: 125 con paneles y 75 sin, anotadas por una persona. Los modelos y los umbrales ya estaban fijados por la validación cruzada. Resultado: YOLO26n comete 25 errores y ResNet50, 63. Ojo con lo que comparamos: son enfoques completos. El detector recibió cajas y entrada a 640 píxeles; la CNN, etiquetas por imagen a 256. Así que la ventaja no se puede atribuir solo a la arquitectura.</aside>
 </section>
@@ -1555,6 +1557,7 @@ dibujar();
 <tr><td>Recall sin paneles</td><td style="text-align:right;">0,560 [0,444; 0,671]</td><td style="text-align:right;">0,747 [0,644; 0,844]</td><td style="text-align:right;">+0,187 [+0,028; +0,343]</td></tr>
 <tr><td>AUC</td><td style="text-align:right;">0,758 [0,690; 0,820]</td><td style="text-align:right;">0,951 [0,916; 0,979]</td><td style="text-align:right;">+0,193 [+0,127; +0,262]</td></tr>
 </table>
+<p class="chico" style="margin-top:20px;"><b class="c-tinta">No incluye el cero: la diferencia es clara.</b></p>
 </div>
 <div class="pie"><p>Los cuatro intervalos pareados excluyen el cero · 2.000 remuestreos de las 200 imágenes, semilla 42</p><p class="pag"></p></div>
 <aside>Las dos matrices de confusión sobre las mismas 200 imágenes. ResNet50 genera 33 falsas alarmas y pierde 30 imágenes con paneles. YOLO26n genera 19 falsas alarmas y pierde solo 6. En la tabla, las métricas con su intervalo de confianza: balanced accuracy 0,849 contra 0,660, AUC 0,951 contra 0,758. La diferencia pareada de balanced accuracy es de casi 19 puntos, con intervalo de 10 a 27,5: los cuatro intervalos pareados excluyen el cero. Ojo: los intervalos remuestrean imágenes, no zonas ni nuevos entrenamientos.</aside>
@@ -1635,7 +1638,7 @@ dibujar();
 <p class="ceja a" style="--i:0;">10 · Test de Kingston</p>
 <h2 class="a" style="--i:1;">Cuánto se sostiene cada enfoque</h2>
 <p class="chico a" style="--i:3; position:absolute; left:128px; top:916px; width:1664px;">Ventaja de YOLO26n en balanced accuracy: <b class="c-tinta">+4,6</b> en val → <b class="c-tinta">+8,7</b> en la CV → <b class="c-tinta">+18,9</b> en el test.</p>
-<div class="pie"><p>Barras: IC 95 % (val no tiene) · val eligió los checkpoints · clic en una métrica para cambiar</p><p class="pag"></p></div>
+<div class="pie"><p>Barras: IC 95 % (val no tiene) · val eligió los checkpoints</p><p class="pag"></p></div>
 <aside>De validación a test: cuánto se sostiene cada enfoque. Son tres conjuntos distintos, no tres mediciones de lo mismo: val mezcla los tres orígenes y eligió los checkpoints; la CV usa modelos reentrenados en cada fold sobre 172 imágenes de Jamaica; y el test usa los pesos de val sobre 200 capturas de Kingston. Las barras son los intervalos de confianza del 95 %. La métrica se elige con los botones de arriba. En balanced accuracy, de val al test ResNet50 cae 23,3 puntos y YOLO26n 9,0. La caída más fuerte de la CNN está en el recall sin paneles, de 0,850 a 0,560: las falsas alarmas. Parte de esa distancia es el cambio de composición entre conjuntos, no solo el cambio de lugar.</aside>
 </section>
 <section id="waffle" class="oscuro" data-transition="fade">
@@ -1648,7 +1651,7 @@ dibujar();
 <div class="fila a" style="--i:7; gap:20px; align-items:center; margin-top:20px;"><div style="width:36px; height:36px; border-radius:6px; background:#F2A93B;"></div><p class="n44 c-sol" style="width:96px;">53</p><p class="chico">acierta solo YOLO26n</p></div>
 <div class="fila a" style="--i:12; gap:20px; align-items:center; margin-top:20px;"><div style="width:36px; height:36px; border-radius:6px; background:#5DB2E8;"></div><p class="n44 c-cielo" style="width:96px;">15</p><p class="chico">acierta solo ResNet50</p></div>
 <div class="fila a" style="--i:17; gap:20px; align-items:center; margin-top:20px;"><div style="width:36px; height:36px; border-radius:6px; border:4px solid #F4EFE6; box-sizing:border-box;"></div><p class="n44 c-claro" style="width:96px;">10</p><p class="chico">fallan los dos</p></div>
-<p class="chico fragment" style="margin-top:48px;">La ventaja agregada no significa que los errores de un modelo contengan todos los del otro: hay 15 imágenes que solo resuelve la CNN.<br><br>La CNN resume la imagen entera en un vector; el detector busca objetos zona por zona. <b class="c-claro">Se equivocan en cosas distintas.</b></p>
+<p class="chico fragment" style="margin-top:48px;">Que el detector sea mejor en total no quiere decir que sus errores estén contenidos en los de la CNN. Hay 15 imágenes que solo resuelve la CNN. Los dos modelos se equivocan en cosas distintas, porque miran la imagen de forma distinta: la CNN la resume entera en un vector, y el detector busca objetos concretos zona por zona.</p>
 </div>
 </div>
 <div class="pie"><p>Las 200 imágenes del test, una por celda · YOLO26n a 0,25 y ResNet50 a 0,5</p><p class="pag"></p></div>
