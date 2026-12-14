@@ -755,9 +755,8 @@ dibujar();setInterval(tic,750);
 <p class="chico a" style="--i:8; margin-top:24px;">Arranca con 7×7 y max pooling: la única de las tres que reduce con pooling; las otras usan convoluciones de paso 2.</p>
 </div>
 <div class="col" style="flex:1;">
-<div class="a" style="--i:4; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>El problema: degradación</h3><p class="chico" style="margin-top:4px;">Una red de 56 capas tenía <b class="c-tinta">más error de entrenamiento</b> que una de 20. No es sobreajuste: el gradiente llega casi en cero a las primeras capas.</p></div>
-<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>La solución: conexión residual</h3><p class="chico" style="margin-top:4px;">El bloque aprende solo la corrección F(x) y le suma la entrada. El gradiente tiene un camino directo: por eso se pueden entrenar 50 capas.</p></div>
-<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>Cuello de botella</h3><p class="chico" style="margin-top:4px;">1×1 reduce los canales, 3×3 filtra y 1×1 los devuelve: filtrar sale más barato.</p></div>
+<div class="a" style="--i:4; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>El problema: degradación</h3><p class="chico" style="margin-top:4px;">Una red de 56 capas tenía <b class="c-tinta">más error de entrenamiento</b> que una de 20. No es sobreajuste: es el gradiente. Al propagarse hacia atrás se multiplica capa por capa por las derivadas locales y llega casi en cero a las primeras: <b class="c-tinta">casi no aprenden</b>.</p></div>
+<div class="a" style="--i:5; border-top:1px solid #CFC4AE; padding:16px 0;"><h3>La solución: conexión residual</h3><p class="chico" style="margin-top:4px;">En vez de aprender la transformación completa H(x), el bloque le suma la entrada a la salida: <b class="c-tinta">salida = F(x) + x</b>. Solo aprende la corrección F(x) = H(x) − x; si no aporta, le alcanza con F(x) ≈ 0. Y la suma le da al gradiente un <b class="c-tinta">atajo hacia atrás</b> que no pasa por las multiplicaciones del bloque.</p></div>
 <div class="a" style="--i:6; border-top:1px solid #CFC4AE; border-bottom:1px solid #CFC4AE; padding:16px 0;"><h3>En nuestro TP</h3><p class="chico" style="margin-top:4px;">23,6 M de parámetros, la más grande de las tres. Mapa final de 8×8×2.048.</p></div>
 </div>
 </div>
