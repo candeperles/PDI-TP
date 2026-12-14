@@ -1651,7 +1651,8 @@ dibujar();
 "></iframe>
 <p class="ceja a" style="--i:0;">10 · Test de Kingston</p>
 <h2 class="a" style="--i:1;">Cuánto se sostiene cada enfoque</h2>
-<p class="chico a" style="--i:3; position:absolute; left:128px; top:916px; width:1664px;">Ventaja de YOLO26n en balanced accuracy: <b class="c-tinta">+4,6</b> en val → <b class="c-tinta">+8,7</b> en la CV → <b class="c-tinta">+18,9</b> en el test.</p>
+<p class="chico a" style="--i:3; position:absolute; left:128px; top:904px; width:1664px; font-size:22px;">Ventaja de YOLO26n en balanced accuracy: <b class="c-tinta">+4,6</b> en val → <b class="c-tinta">+8,7</b> en la CV → <b class="c-tinta">+18,9</b> en el test.</p>
+<p class="chico fragment" style="position:absolute; left:128px; top:938px; width:1664px; font-size:22px;"><b class="c-tinta">La CNN cae sobre todo en el recall sin paneles: 0,850 → 0,560.</b> No es solo el umbral: el AUC también cae, <b class="c-tinta">0,957 → 0,758</b> (ordena peor las imágenes).</p>
 <div class="pie"><p>Barras: IC 95 % (val no tiene) · val eligió los checkpoints</p><p class="pag"></p></div>
 <aside>De validación a test: cuánto se sostiene cada enfoque. Son tres conjuntos distintos, no tres mediciones de lo mismo: val mezcla los tres orígenes y eligió los checkpoints; la CV usa modelos reentrenados en cada fold sobre 172 imágenes de Jamaica; y el test usa los pesos de val sobre 200 capturas de Kingston. Las barras son los intervalos de confianza del 95 %. La métrica se elige con los botones de arriba. En balanced accuracy, de val al test ResNet50 cae 23,3 puntos y YOLO26n 9,0. La caída más fuerte de la CNN está en el recall sin paneles, de 0,850 a 0,560: las falsas alarmas. Parte de esa distancia es el cambio de composición entre conjuntos, no solo el cambio de lugar.</aside>
 </section>
