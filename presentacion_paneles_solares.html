@@ -1761,38 +1761,31 @@ dibujar();
 </section>
 <section id="dominio" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">10 · De validación a test</p>
-<h2 class="a" style="--i:1;">El cambio de dominio pesa más en la CNN</h2>
+<h2 class="a" style="--i:1;">El cambio de dominio pesa en las cajas</h2>
 <div style="position:absolute; left:128px; top:300px; width:1200px; height:520px;">
-<svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" aria-label="Balanced accuracy de ResNet50 y YOLO26n en validación, validación cruzada de Jamaica y test de Kingston"><style>@keyframes dib{from{stroke-dashoffset:1200}}@keyframes ap{from{opacity:0}}.l1{stroke-dasharray:1200;animation:dib 1.4s ease both .3s}.l2{stroke-dasharray:1200;animation:dib 1.4s ease both .6s}.p{animation:ap .5s ease both .2s}</style>
+<svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" aria-label="mAP50 de cajas de YOLO26n en validación, validación cruzada de Jamaica y test de Kingston"><style>@keyframes dib{from{stroke-dashoffset:1200}}@keyframes ap{from{opacity:0}}.l1{stroke-dasharray:1200;animation:dib 1.4s ease both .3s}.p{animation:ap .5s ease both .2s}</style>
 <line x1="140" y1="40" x2="140" y2="440" stroke="#DDD5C4" stroke-width="2"/>
 <line x1="600" y1="40" x2="600" y2="440" stroke="#DDD5C4" stroke-width="2"/>
 <line x1="1060" y1="40" x2="1060" y2="440" stroke="#DDD5C4" stroke-width="2"/>
-<polyline class="l1" points="140,107 600,123 1060,206" fill="none" stroke="#DB8B16" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline class="l2" points="140,158 600,218 1060,414" fill="none" stroke="#2F84BF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="p" cx="140" cy="107" r="12" fill="#DB8B16"/><circle class="p" cx="600" cy="123" r="12" fill="#DB8B16"/><circle class="p" cx="1060" cy="206" r="12" fill="#DB8B16"/>
-<circle class="p" cx="140" cy="158" r="12" fill="#2F84BF"/><circle class="p" cx="600" cy="218" r="12" fill="#2F84BF"/><circle class="p" cx="1060" cy="414" r="12" fill="#2F84BF"/>
+<polyline class="l1" points="140,86 600,305 1060,376" fill="none" stroke="#DB8B16" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="p" cx="140" cy="86" r="12" fill="#DB8B16"/><circle class="p" cx="600" cy="305" r="12" fill="#DB8B16"/><circle class="p" cx="1060" cy="376" r="12" fill="#DB8B16"/>
 </svg>
-<p class="mono c-sol-t a" style="--i:4; position:absolute; left:80px; top:52px; width:120px; text-align:center; font-weight:600;">0,939</p>
-<p class="mono c-sol-t a" style="--i:5; position:absolute; left:540px; top:68px; width:120px; text-align:center; font-weight:600;">0,925</p>
-<p class="mono c-sol-t a" style="--i:6; position:absolute; left:1000px; top:150px; width:120px; text-align:center; font-weight:600;">0,849</p>
-<p class="mono c-cielo-t a" style="--i:4; position:absolute; left:80px; top:178px; width:120px; text-align:center; font-weight:600;">0,893</p>
-<p class="mono c-cielo-t a" style="--i:5; position:absolute; left:540px; top:238px; width:120px; text-align:center; font-weight:600;">0,838</p>
-<p class="mono c-cielo-t a" style="--i:6; position:absolute; left:1000px; top:434px; width:120px; text-align:center; font-weight:600;">0,660</p>
+<p class="mono c-sol-t a" style="--i:4; position:absolute; left:80px; top:31px; width:120px; text-align:center; font-weight:600;">0,883</p>
+<p class="mono c-sol-t a" style="--i:5; position:absolute; left:540px; top:250px; width:120px; text-align:center; font-weight:600;">0,708</p>
+<p class="mono c-sol-t a" style="--i:6; position:absolute; left:1000px; top:321px; width:120px; text-align:center; font-weight:600;">0,651</p>
 <p class="mono c-tinta" style="position:absolute; left:0px; top:470px; width:280px; text-align:center;">Validación · 162</p>
 <p class="mono c-tinta" style="position:absolute; left:460px; top:470px; width:280px; text-align:center;">CV Jamaica · 172</p>
 <p class="mono c-tinta" style="position:absolute; left:920px; top:470px; width:280px; text-align:center;">Test Kingston · 200</p>
 </div>
 <div class="col" style="position:absolute; left:1392px; top:300px; width:400px;">
-<div class="fila a" style="--i:2; gap:12px; align-items:center;"><div style="width:32px; height:8px; background:#DB8B16; border-radius:4px;"></div><p class="mono c-tinta">YOLO26n</p></div>
-<div class="fila a" style="--i:2; gap:12px; align-items:center; margin-top:8px;"><div style="width:32px; height:8px; background:#2F84BF; border-radius:4px;"></div><p class="mono c-tinta">ResNet50</p></div>
-<p class="medio c-cielo-t a" style="--i:7; margin-top:40px;">−23</p>
-<p class="chico a" style="--i:7;">puntos de balanced accuracy para ResNet50 de val a test</p>
-<p class="medio c-sol-t a" style="--i:8; margin-top:24px;">−9</p>
-<p class="chico a" style="--i:8;">puntos para YOLO26n</p>
+<div class="fila a" style="--i:2; gap:12px; align-items:center;"><div style="width:32px; height:8px; background:#DB8B16; border-radius:4px;"></div><p class="mono c-tinta">YOLO26n · mAP50</p></div>
+<p class="medio c-sol-t a" style="--i:7; margin-top:40px;">−23</p>
+<p class="chico a" style="--i:7;">puntos de mAP50 de val a test</p>
+<p class="chico a" style="--i:8; margin-top:24px;">Una caja cuenta como acierto si su IoU con la anotada llega a 0,5.</p>
 </div>
 <p class="chico tenue" style="position:absolute; left:128px; top:836px; width:1664px;">Tres conjuntos distintos, no tres mediciones de lo mismo: val eligió checkpoints, la CV reentrena en cada fold y el test usa los pesos de val.</p>
-<div class="pie"><p>Balanced accuracy con los umbrales fijados: 0,5 para ResNet50 y 0,25 para YOLO26n</p><p class="pag"></p></div>
-<aside>¿Cuánto se sostiene cada enfoque cuando cambia el lugar fotografiado? La balanced accuracy de ResNet50 pasa de 0,893 en validación a 0,660 en el test de Kingston: cae 23 puntos. La de YOLO26n pasa de 0,939 a 0,849: cae 9. Los dos rinden menos fuera de validación, pero la CNN cae mucho más. Una aclaración: son tres conjuntos distintos, no tres mediciones de lo mismo. Validación mezcla los tres orígenes y eligió checkpoints; la validación cruzada reentrena en cada fold sobre Jamaica; y el test usa los pesos de validación sobre Kingston.</aside>
+<div class="pie"><p>mAP50 de cajas de YOLO26n completo · CV: 134 cajas fuera de fold · test: 178 cajas</p><p class="pag"></p></div>
+<aside>¿Cuánto se sostiene la detección cuando cambia el lugar fotografiado? Miramos el mAP50 de cajas de YOLO26n, que mide si encuentra cada panel con un IoU de al menos 0,5. En validación da 0,883; en la validación cruzada de Jamaica, 0,708; y en el test de Kingston, 0,651. Son 23 puntos menos de validación a test. Una aclaración: son tres conjuntos distintos, no tres mediciones de lo mismo. Validación mezcla los tres orígenes y eligió checkpoints; en la validación cruzada el mAP se calcula sobre las 134 cajas fuera de fold reunidas, reentrenando en cada fold sobre Jamaica; y el test usa los pesos de validación sobre Kingston, con 178 cajas que anotó una sola persona, así que parte de la caída puede venir del criterio de anotación.</aside>
 </section>
 <section id="limites" class="claro" data-transition="fade">
 <p class="ceja a" style="--i:0;">12 · Límites y validez</p>
