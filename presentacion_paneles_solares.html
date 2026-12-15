@@ -1570,7 +1570,7 @@ dibujar();
 <tr><td>Recall sin paneles</td><td style="text-align:right;">0,560 [0,444; 0,671]</td><td style="text-align:right;">0,747 [0,644; 0,844]</td><td style="text-align:right;">+0,187 [+0,028; +0,343]</td></tr>
 <tr><td>AUC</td><td style="text-align:right;">0,758 [0,690; 0,820]</td><td style="text-align:right;">0,951 [0,916; 0,979]</td><td style="text-align:right;">+0,193 [+0,127; +0,262]</td></tr>
 </table>
-<p class="chico" style="margin-top:20px;"><b class="c-tinta">No incluye el cero: la diferencia es clara.</b></p>
+<p class="chico" style="margin-top:20px;"><b class="c-tinta">Lo medimos con un bootstrap pareado. No incluye el cero: la diferencia es clara.</b></p>
 </div>
 <div class="pie"><p>Los cuatro intervalos pareados excluyen el cero · 2.000 remuestreos de las 200 imágenes, semilla 42</p><p class="pag"></p></div>
 <aside>Las dos matrices de confusión sobre las mismas 200 imágenes. ResNet50 genera 33 falsas alarmas y pierde 30 imágenes con paneles. YOLO26n genera 19 falsas alarmas y pierde solo 6. En la tabla, las métricas con su intervalo de confianza: balanced accuracy 0,849 contra 0,660, AUC 0,951 contra 0,758. La diferencia pareada de balanced accuracy es de casi 19 puntos, con intervalo de 10 a 27,5: los cuatro intervalos pareados excluyen el cero. Ojo: los intervalos remuestrean imágenes, no zonas ni nuevos entrenamientos.</aside>
